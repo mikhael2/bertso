@@ -1,5 +1,5 @@
 /**
- * Errima-erabaki Lana — Speeded Basque Rhyme Verification Task
+ * Bertso Ikerketa — Speeded Basque Rhyme Verification Task
  * Aligned with OSF Preregistration (89 stimuli + 2 practice, 500 ms fixation,
  * 1500 ms post-audio deadline, 800 ms timeout warning, 1000 ms blank ITI,
  * ArrowLeft/ArrowRight counterbalanced 50/50, constrained pseudorandomization).
@@ -50,7 +50,8 @@ let participantMeta = {
   age: "",
   gender: "",
   dialect: "",
-  bertsolaritza_1to7: "",
+  bertsolaritza_listen_1to7: "",
+  bertsolaritza_perform_1to7: "",
   headphones: "",
 };
 
@@ -427,7 +428,8 @@ function handleResponse(chosenChoice, timedOut = false) {
     age: participantMeta.age,
     gender: participantMeta.gender,
     dialect: participantMeta.dialect,
-    bertsolaritza_1to7: participantMeta.bertsolaritza_1to7,
+    bertsolaritza_listen_1to7: participantMeta.bertsolaritza_listen_1to7,
+    bertsolaritza_perform_1to7: participantMeta.bertsolaritza_perform_1to7,
     headphones: participantMeta.headphones,
     trial_index: currentTrialIndex + 1,
     is_practice: currentTrial.is_practice ? 1 : 0,
@@ -633,7 +635,7 @@ function finishExperiment() {
   latestCsvString = buildCsvString();
 
   const pid = participantMeta.participant_id;
-  const emailSubject = encodeURIComponent(`Bertso Errima Ikerketa - Emaitzak [${pid}]`);
+  const emailSubject = encodeURIComponent(`Bertso Ikerketa - Emaitzak [${pid}]`);
   const emailBody = encodeURIComponent(
     `Kaixo Mikhael,\n\nHemen dituzu nire bertso-errima esperimentuko emaitzak (${pid}).\n\n(Deskargatutako CSV fitxategia mezu honetan atxikita dago.)\n\n--- Datuak ---\n${latestCsvString}\n`
   );
@@ -712,13 +714,15 @@ elQuestForm.addEventListener("submit", (e) => {
     return;
   }
   elQuestError.textContent = "";
-  const skillEl = document.querySelector('input[name="bertsoSkill"]:checked');
+  const listenEl = document.querySelector('input[name="bertsoListen"]:checked');
+  const performEl = document.querySelector('input[name="bertsoPerform"]:checked');
   participantMeta = {
     ...participantMeta,
     age: document.getElementById("inputAge").value.trim(),
     gender: document.getElementById("selectGender").value,
     dialect: document.getElementById("selectDialect").value,
-    bertsolaritza_1to7: skillEl ? skillEl.value : "",
+    bertsolaritza_listen_1to7: listenEl ? listenEl.value : "",
+    bertsolaritza_perform_1to7: performEl ? performEl.value : "",
     headphones: document.getElementById("selectHeadphones").value,
   };
   setScreen("practiceInstructions");

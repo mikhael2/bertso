@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Errima-erabaki Lana — Bertsolaritza</title>
+  <title>Bertso Ikerketa</title>
   <link rel="stylesheet" href="style.css?v=16">
 </head>
 <body>
   <div class="app-container">
     <header class="top-bar">
       <div class="brand">
-        <span class="brand-title" id="appHeaderTitle">Errima-erabaki Lana</span>
+        <span class="brand-title" id="appHeaderTitle">Bertso Ikerketa</span>
       </div>
       <div class="preload-pill" id="preloadPill" aria-live="polite">Audioak prestatzen...</div>
     </header>
@@ -19,7 +19,7 @@
 
       <!-- SCREEN 1: Welcome & Consent -->
       <section id="screenConsent" class="screen-section active">
-        <h1 class="page-title">Bertso-kupleten Errima-erabaki Lana</h1>
+        <h1 class="page-title">Bertso Ikerketa</h1>
         <p class="page-subtitle">
           Ongi etorri. Ikerketa honek bat-bateko euskal ahozko poesiako (<em>bertsolaritzako</em>) errimen pertzepzioa aztertzen du (IKER UMR 5478-CNRS).
         </p>
@@ -62,7 +62,7 @@
       <section id="screenQuestionnaire" class="screen-section">
         <h2 class="page-title">Parte-hartzailearen datuak</h2>
         <p class="page-subtitle">
-          Esperimentua hasi aurretik, bete mesedez lau galdera labur hauek (guztiz anonimoak).
+          Esperimentua hasi aurretik, bete mesedez galdera labur hauek (guztiz anonimoak).
         </p>
 
         <form id="questionnaireForm" class="quest-form" novalidate>
@@ -108,19 +108,36 @@
           </div>
 
           <fieldset class="likert-fieldset">
-            <legend>Zenbateraino jarraitzen edo ezagutzen duzu bertsolaritza?</legend>
+            <legend>Zenbateraino entzuten edo jarraitzen duzu bertsolaritza?</legend>
             <div class="likert-scale">
               <span class="likert-anchor">1 = Batere ez</span>
-              <div class="likert-options" id="likertGroup">
-                <label class="likert-pill"><input type="radio" name="bertsoSkill" value="1" required><span>1</span></label>
-                <label class="likert-pill"><input type="radio" name="bertsoSkill" value="2"><span>2</span></label>
-                <label class="likert-pill"><input type="radio" name="bertsoSkill" value="3"><span>3</span></label>
-                <label class="likert-pill"><input type="radio" name="bertsoSkill" value="4"><span>4</span></label>
-                <label class="likert-pill"><input type="radio" name="bertsoSkill" value="5"><span>5</span></label>
-                <label class="likert-pill"><input type="radio" name="bertsoSkill" value="6"><span>6</span></label>
-                <label class="likert-pill"><input type="radio" name="bertsoSkill" value="7"><span>7</span></label>
+              <div class="likert-options" id="likertListenGroup">
+                <label class="likert-pill"><input type="radio" name="bertsoListen" value="1" required><span>1</span></label>
+                <label class="likert-pill"><input type="radio" name="bertsoListen" value="2"><span>2</span></label>
+                <label class="likert-pill"><input type="radio" name="bertsoListen" value="3"><span>3</span></label>
+                <label class="likert-pill"><input type="radio" name="bertsoListen" value="4"><span>4</span></label>
+                <label class="likert-pill"><input type="radio" name="bertsoListen" value="5"><span>5</span></label>
+                <label class="likert-pill"><input type="radio" name="bertsoListen" value="6"><span>6</span></label>
+                <label class="likert-pill"><input type="radio" name="bertsoListen" value="7"><span>7</span></label>
               </div>
-              <span class="likert-anchor">7 = Asko / aditua</span>
+              <span class="likert-anchor">7 = Oso maiz</span>
+            </div>
+          </fieldset>
+
+          <fieldset class="likert-fieldset">
+            <legend>Zenbaterainoko esperientzia duzu bertsoak kantatzen edo sortzen?</legend>
+            <div class="likert-scale">
+              <span class="likert-anchor">1 = Batere ez</span>
+              <div class="likert-options" id="likertPerformGroup">
+                <label class="likert-pill"><input type="radio" name="bertsoPerform" value="1" required><span>1</span></label>
+                <label class="likert-pill"><input type="radio" name="bertsoPerform" value="2"><span>2</span></label>
+                <label class="likert-pill"><input type="radio" name="bertsoPerform" value="3"><span>3</span></label>
+                <label class="likert-pill"><input type="radio" name="bertsoPerform" value="4"><span>4</span></label>
+                <label class="likert-pill"><input type="radio" name="bertsoPerform" value="5"><span>5</span></label>
+                <label class="likert-pill"><input type="radio" name="bertsoPerform" value="6"><span>6</span></label>
+                <label class="likert-pill"><input type="radio" name="bertsoPerform" value="7"><span>7</span></label>
+              </div>
+              <span class="likert-anchor">7 = Bertsolaria / aditua</span>
             </div>
           </fieldset>
 
@@ -290,6 +307,6 @@
   </div>
 
   <script src="stimuli.js?v=12"></script>
-  <script src="app.js?v=16"></script>
+  <script src="app.js?v=18"></script>
 </body>
 </html>

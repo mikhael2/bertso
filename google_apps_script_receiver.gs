@@ -31,7 +31,8 @@ const SUMMARY_HEADERS = [
   "age",
   "gender",
   "dialect",
-  "bertsolaritza_1to7",
+  "bertso_listen_1to7",
+  "bertso_perform_1to7",
   "headphones",
   "main_trials",
   "timeouts",
@@ -65,17 +66,51 @@ function computeStatusAndReasons_(mainTrials, catchPct, timeoutRatePct, filename
   return { status: status, exclude_reasons: reasons.join("; ") };
 }
 
-function styleStatusCell_(sheet, rowIdx, status) {
+function colLetter_(name) {
+  const idx = SUMMARY_HEADERS.indexOf(name);
+  if (idx < 0) throw new Error("Unknown summary header: " + name);
+  return String.fromCharCode(65 + idx);
+}
+
+function ensureRowHighlightRules_(sheet) {
+  const statusCol = colLetter_("status");
+  const timeoutCol = colLetter_("timeout_rate_pct");
+  const catchCol = colLetter_("catch_acc_pct");
+  const fullRowsRange = sheet.getRange(2, 1, Math.max(sheet.getMaxRows() - 1, 1), SUMMARY_HEADERS.length);
+
+  // Clear static cell backgrounds on data rows so Conditional Formatting styles whole rows cleanly
+  fullRowsRange.setBackground(null).setFontColor(null);
+
+  const ruleIncomplete = SpreadsheetApp.newConditionalFormatRule()
+    .whenFormulaSatisfied("=$" + statusCol + '2="INCOMPLETE"')
+    .setBackground("#fef7e0")
+    .setFontColor("#7f6000")
+    .setRanges([fullRowsRange])
+    .build();
+
+  const ruleExclude = SpreadsheetApp.newConditionalFormatRule()
+    .whenFormulaSatisfied(
+      "=OR($" + statusCol + '2="EXCLUDE", AND(ISNUMBER($' + catchCol + "2), $" + catchCol + "2<" + MIN_CATCH_ACC_PCT + "), AND(ISNUMBER($" + timeoutCol + "2), $" + timeoutCol + "2>" + MAX_TIMEOUT_PCT + "))"
+    )
+    .setBackground("#fce8e6")
+    .setFontColor("#a50e0e")
+    .setRanges([fullRowsRange])
+    .build();
+
+  const ruleInclude = SpreadsheetApp.newConditionalFormatRule()
+    .whenFormulaSatisfied("=$" + statusCol + '2="INCLUDE"')
+    .setBackground("#e6f4ea")
+    .setFontColor("#137333")
+    .setRanges([fullRowsRange])
+    .build();
+
+  sheet.setConditionalFormatRules([ruleIncomplete, ruleExclude, ruleInclude]);
+}
+
+function styleStatusCell_(sheet, rowIdx) {
   const colIdx = SUMMARY_HEADERS.indexOf("status") + 1;
-  if (colIdx < 1) return;
-  const cell = sheet.getRange(rowIdx, colIdx);
-  cell.setFontWeight("bold");
-  if (status === "INCLUDE") {
-    cell.setBackground("#e8f5e9").setFontColor("#1b5e20");
-  } else if (status === "EXCLUDE") {
-    cell.setBackground("#ffebee").setFontColor("#b71c1c");
-  } else {
-    cell.setBackground("#fff8e1").setFontColor("#7f6000");
+  if (colIdx >= 1) {
+    sheet.getRange(rowIdx, colIdx).setFontWeight("bold");
   }
 }
 
@@ -84,7 +119,7 @@ function getOrCreateFolder_() {
   return folders.hasNext() ? folders.next() : DriveApp.createFolder(FOLDER_NAME);
 }
 
-function getOrCreateSummarySheet_(folder) {
+function getOrCreateSummarySheet_(folder, forceRules) {
   const files = folder.getFilesByName(SUMMARY_SHEET_NAME);
   let ss = null;
   while (files.hasNext()) {
@@ -103,6 +138,7 @@ function getOrCreateSummarySheet_(folder) {
     sheet.appendRow(SUMMARY_HEADERS);
     sheet.getRange(1, 1, 1, SUMMARY_HEADERS.length).setFontWeight("bold");
     sheet.setFrozenRows(1);
+    ensureRowHighlightRules_(sheet);
     return sheet;
   }
 
@@ -135,6 +171,10 @@ function getOrCreateSummarySheet_(folder) {
           if (h === "status") return meta.status;
           if (h === "exclude_reasons") return meta.exclude_reasons;
           if (h === "timeout_rate_pct") return tRate;
+          if (h === "bertso_listen_1to7") {
+            const v = byName("bertso_listen_1to7");
+            return v !== "" ? v : byName("bertsolaritza_1to7");
+          }
           return byName(h);
         })
       );
@@ -145,16 +185,19 @@ function getOrCreateSummarySheet_(folder) {
     sheet.getRange(1, 1, 1, SUMMARY_HEADERS.length).setFontWeight("bold");
     sheet.setFrozenRows(1);
     for (let r = 1; r < migrated.length; r++) {
-      styleStatusCell_(sheet, r + 1, migrated[r][SUMMARY_HEADERS.indexOf("status")]);
+      styleStatusCell_(sheet, r + 1);
     }
+    ensureRowHighlightRules_(sheet);
+  } else if (forceRules || sheet.getConditionalFormatRules().length < 3) {
+    ensureRowHighlightRules_(sheet);
   }
   return sheet;
 }
 
-/** Run once manually in the Apps Script editor to authorize Sheets & upgrade headers. */
+/** Run once manually in the Apps Script editor to authorize Sheets & install dynamic row highlights. */
 function setupAuthorizeTracker() {
   const folder = getOrCreateFolder_();
-  const sheet = getOrCreateSummarySheet_(folder);
+  const sheet = getOrCreateSummarySheet_(folder, true);
   Logger.log("Tracker ready: " + sheet.getParent().getUrl());
   return sheet.getParent().getUrl();
 }
@@ -164,7 +207,7 @@ function buildSummaryRow_(csvText, filename, fallbackPid) {
   const rows = csvText && csvText.trim() ? Utilities.parseCsv(csvText) : [];
   if (rows.length < 2) {
     const meta = computeStatusAndReasons_(0, "", "", filename);
-    return [nowIso, fallbackPid || "", meta.status, meta.exclude_reasons, "", "", "", "", "", "", 0, 0, "", "", "", "", 0, filename];
+    return [nowIso, fallbackPid || "", meta.status, meta.exclude_reasons, "", "", "", "", "", "", "", 0, 0, "", "", "", "", 0, filename];
   }
 
   const headers = rows[0];
@@ -231,7 +274,8 @@ function buildSummaryRow_(csvText, filename, fallbackPid) {
     get(first, "age"),
     get(first, "gender"),
     get(first, "dialect"),
-    get(first, "bertsolaritza_1to7"),
+    get(first, "bertsolaritza_listen_1to7") || get(first, "bertsolaritza_1to7"),
+    get(first, "bertsolaritza_perform_1to7"),
     get(first, "headphones"),
     mainTrials,
     timeouts,
@@ -261,7 +305,7 @@ function doPost(e) {
       const sheet = getOrCreateSummarySheet_(folder);
       const summaryRow = buildSummaryRow_(csvText, filename, payload.participant_id);
       sheet.appendRow(summaryRow);
-      styleStatusCell_(sheet, sheet.getLastRow(), summaryRow[SUMMARY_HEADERS.indexOf("status")]);
+      styleStatusCell_(sheet, sheet.getLastRow());
       sheetUpdated = true;
     } catch (sheetErr) {
       sheetError = String(sheetErr);

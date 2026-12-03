@@ -1,4 +1,4 @@
-# Errima-erabaki Lana — Bertsolaritza
+# Bertso Ikerketa — Bertsolaritza
 
 Live experiment repository for **https://mikhael2.github.io/bertso/**.
 
