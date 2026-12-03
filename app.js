@@ -11,7 +11,7 @@
 // - OR Google Apps Script Web App URL (see google_apps_script_receiver.gs)
 // ============================================================================
 const DATAPIPE_EXPERIMENT_ID = "";
-const GOOGLE_SCRIPT_URL = "";
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwsALr1FwgFyufVFsSr39W9GlK-O8CkvyTk2j_XImA4-bRmvqGTLw0o7koLIfd3FxZL/exec";
 
 // ============================================================================
 // 2. TIMING & PARADIGM CONSTANTS
@@ -531,6 +531,10 @@ async function uploadData(csvStr, filename) {
       }),
     });
     if (!res.ok) throw new Error(`Google Script HTTP ${res.status}`);
+    const payload = await res.json();
+    if (!payload || payload.status !== "ok") {
+      throw new Error((payload && payload.message) || "Google Script returned error");
+    }
     return "Google";
   }
 
