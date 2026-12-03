@@ -1,6 +1,6 @@
 # Errima-erabaki Lana — Bertsolaritza
 
-Live experiment repository for **https://mikhael2.github.io/bertso-rhyme-task/**.
+Live experiment repository for **https://mikhael2.github.io/bertso/**.
 
 ## Design Summary
 - **Stimuli**: 89 mono `-23 LUFS` (`48 kHz`) MP3 couplets recorded by Sebastian Lizaso (`71` experimental across 3 Depths × 4 Contrast Types + `18` deliberate non-rhyme catch controls), plus `2` normalized practice anchor trials.
