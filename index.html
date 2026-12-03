@@ -3,201 +3,291 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Errima-erabaki Lana</title>
-  <link rel="stylesheet" href="style.css?v=7">
+  <title>Errima-erabaki Lana — Bertsolaritza</title>
+  <link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
   <div class="app-container">
-    <!-- Top Bar -->
     <header class="top-bar">
       <div class="brand">
         <span class="brand-title" id="appHeaderTitle">Errima-erabaki Lana</span>
       </div>
+      <div class="preload-pill" id="preloadPill" aria-live="polite">Audioak prestatzen...</div>
     </header>
 
-    <!-- Main Experiment Surface -->
     <main class="main-card" id="cardContainer">
 
-      <!-- SCREEN 1: Welcome & Participant ID -->
-      <section id="screenIntro" class="screen-section active">
-        <h1 class="page-title" id="introTitle">Errima-erabaki Lana</h1>
-        <p class="page-subtitle" id="introSubtitle">
-          Bertso-kupleten entzutezko errima-erabaki lana.
+      <!-- SCREEN 1: Welcome & Consent -->
+      <section id="screenConsent" class="screen-section active">
+        <h1 class="page-title">Bertso-kupleten Errima-erabaki Lana</h1>
+        <p class="page-subtitle">
+          Ongi etorri. Ikerketa honek bat-bateko euskal ahozko poesiako (<em>bertsolaritzako</em>) errimen pertzepzioa aztertzen du (IKER UMR 5478-CNRS).
         </p>
 
-        <div class="config-panel">
-          <div class="config-row">
-            <label for="participantId" id="labelPid">Parte-hartzaile zenbakia:</label>
-            <input type="text" id="participantId" value="" placeholder="01" maxlength="2" inputmode="numeric" pattern="[0-9]*" autocomplete="off" spellcheck="false">
-          </div>
+        <div class="consent-scroll">
+          <p><strong>Zeregina eta iraupena:</strong> 89 bertso-kupleta entzungo dituzu (eta aurretik 2 praktika-entsegu), bata bestearen atzetik, guztira <strong>15–18 minutu</strong> inguruan. Kupleta bakoitza entzun ondoren, lerro biek errima egiten duten ala ez erabaki beharko duzu ahalik eta azkarren (1,5 segundoko epean).</p>
+          <p><strong>Parte-hartze borondatezkoa eta arriskuak:</strong> Zure parte-hartzea guztiz borondatezkoa da, eta ez du arrisku esanguratsurik. Nahi duzun unean utz dezakezu esperimentua, inolako zigorrik gabe.</p>
+          <p><strong>Datuen babesa (DBEO / GDPR):</strong> Ez da zure ahotsik edo izen-abizenik grabatuko. Ausazko kode anonimo batekin gordeko dira zure erantzunak, erreakzio-denborak eta hizkuntza-datu orokorrak (adina, generoa, euskalkia eta bertsolaritza-ezagutza). Datu desidentifikatuak ikerketa-helburuetarako soilik gordeko dira biltegi seguruetan. Zalantzarik izanez gero: <strong>mikhaelhayes@icloud.com</strong> / +33 6 52 31 11 67 (Mikhael Hayes).</p>
         </div>
 
-        <div class="action-area">
-          <button id="btnToIntroInstructions" class="btn-action">
-            <span>AURRERA</span>
-            <span class="key-hint">[Zuriunea / Enter]</span>
-          </button>
-        </div>
+        <form id="consentForm" class="consent-form" novalidate>
+          <fieldset class="checkbox-fieldset">
+            <legend class="sr-only">Parte-hartzeko baldintzak eta baimena</legend>
+            <label class="check-row">
+              <input type="checkbox" id="chkAdultBasque" required>
+              <span>18 urte edo gehiago ditut, eta euskal hiztun natiboa edo elebidun goiztiarra naiz.</span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" id="chkHearing" required>
+              <span>Entzumen normala dut (ez dut entzumen-arazorik zeregina egiteko).</span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" id="chkConsentGdpr" required>
+              <span>Informazioa irakurri dut, ikerketan borondatez parte hartzea onartzen dut, eta nire datu anonimoak ikerketarako tratatzea eta gordetzea onartzen dut.</span>
+            </label>
+          </fieldset>
+
+          <p id="consentError" class="form-error" role="alert" aria-live="polite"></p>
+
+          <div class="action-area">
+            <button type="submit" id="btnToQuestionnaire" class="btn-action">
+              <span>ONARTU ETA JARRAITU</span>
+              <span class="key-hint">[Enter]</span>
+            </button>
+          </div>
+        </form>
       </section>
 
-      <!-- SCREEN 1B: Practice Instructions -->
-      <section id="screenPracticeInstructions" class="screen-section">
-        <h2 class="page-title">Argibideak</h2>
+      <!-- SCREEN 2: Demographic & Language Questionnaire -->
+      <section id="screenQuestionnaire" class="screen-section">
+        <h2 class="page-title">Parte-hartzailearen datuak</h2>
         <p class="page-subtitle">
-          Praktika hasi aurretik, irakurri arretaz honako hau:
+          Esperimentua hasi aurretik, bete mesedez lau galdera labur hauek (guztiz anonimoak).
         </p>
+
+        <form id="questionnaireForm" class="quest-form" novalidate>
+          <div class="quest-grid">
+            <div class="config-row">
+              <label for="inputAge">Adina (urteetan):</label>
+              <input type="number" id="inputAge" min="18" max="110" placeholder="adib. 28" inputmode="numeric" required>
+            </div>
+
+            <div class="config-row">
+              <label for="selectGender">Generoa:</label>
+              <select id="selectGender" required>
+                <option value="">-- Aukeratu --</option>
+                <option value="Emakumea">Emakumea</option>
+                <option value="Gizona">Gizona</option>
+                <option value="Ez-binarioa">Ez-binarioa</option>
+                <option value="Nahiago dut ez esan">Nahiago dut ez esan</option>
+              </select>
+            </div>
+
+            <div class="config-row">
+              <label for="selectDialect">Jatorrizko euskalkia / eskualdea:</label>
+              <select id="selectDialect" required>
+                <option value="">-- Aukeratu --</option>
+                <option value="Erdialdekoa / Gipuzkoarra">Erdialdekoa / Gipuzkoarra</option>
+                <option value="Mendebaldekoa / Bizkaitarra">Mendebaldekoa / Bizkaitarra</option>
+                <option value="Nafarra">Nafarra</option>
+                <option value="Lapurtera / Baxenafarrera / Zuberera">Lapurtera / Baxenafarrera / Zuberera</option>
+                <option value="Batua / Beste bat">Batua / Beste bat</option>
+              </select>
+            </div>
+
+            <div class="config-row">
+              <label for="selectHeadphones">Aurikularrak erabiltzen ari zara?</label>
+              <select id="selectHeadphones" required>
+                <option value="">-- Aukeratu --</option>
+                <option value="Bai">Bai (gomendatua)</option>
+                <option value="Ez">Ez (ordenagailuko bozgorailuak)</option>
+              </select>
+            </div>
+          </div>
+
+          <fieldset class="likert-fieldset">
+            <legend>Zenbateraino jarraitzen edo ezagutzen duzu bertsolaritza?</legend>
+            <div class="likert-scale">
+              <span class="likert-anchor">1 = Batere ez</span>
+              <div class="likert-options" id="likertGroup">
+                <label class="likert-pill"><input type="radio" name="bertsoSkill" value="1" required><span>1</span></label>
+                <label class="likert-pill"><input type="radio" name="bertsoSkill" value="2"><span>2</span></label>
+                <label class="likert-pill"><input type="radio" name="bertsoSkill" value="3"><span>3</span></label>
+                <label class="likert-pill"><input type="radio" name="bertsoSkill" value="4"><span>4</span></label>
+                <label class="likert-pill"><input type="radio" name="bertsoSkill" value="5"><span>5</span></label>
+                <label class="likert-pill"><input type="radio" name="bertsoSkill" value="6"><span>6</span></label>
+                <label class="likert-pill"><input type="radio" name="bertsoSkill" value="7"><span>7</span></label>
+              </div>
+              <span class="likert-anchor">7 = Asko / aditua</span>
+            </div>
+          </fieldset>
+
+          <p id="questError" class="form-error" role="alert" aria-live="polite"></p>
+
+          <div class="action-area">
+            <button type="submit" id="btnToInstructions" class="btn-action">
+              <span>AURRERA</span>
+              <span class="key-hint">[Enter]</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- SCREEN 3: Volume Test & Practice Instructions -->
+      <section id="screenPracticeInstructions" class="screen-section">
+        <h2 class="page-title">Argibideak eta Bolumen-proba</h2>
+        <p class="page-subtitle">
+          Praktika hasi aurretik, probatu bolumena eta irakurri arretaz zereginaren arauak:
+        </p>
+
+        <div class="volume-test-box">
+          <div class="volume-test-info">
+            <strong>Bolumen-proba (gomendatua: aurikularrak leku lasai batean)</strong>
+            <span>Sakatu botoia lagin bat entzuteko eta doitu zure gailuko bolumena eroso entzun arte.</span>
+          </div>
+          <button type="button" id="btnVolumeTest" class="btn-secondary btn-volume">
+            <span id="volumeBtnLabel">🔊 Probatu bolumena</span>
+          </button>
+        </div>
 
         <div class="instruction-box">
           <ul>
-            <li>Bertso-<strong>kuplet</strong> bat entzungo duzu. Ziurtatu audioa ondo entzuten dela.</li>
-            <li>Audioa amaitu bezain laster, erabaki lerroen bukaerako hitzek <strong>errima egiten duten ala ez</strong>:</li>
-            <div class="keys-display" style="margin: 10px 0;">
-              <span><strong>[Ezker Shift]</strong> = Bai (Errima)</span>
-              <span><strong>[Eskuin Shift]</strong> = Ez (Ez du errimarik)</span>
-            </div>
-            <li><strong>Kontuz:</strong> Denbora gehiegi itxaroten baduzu (2000 ms), esperimentua automatikoki aurrera joango da eta <strong>kuplet berri bat</strong> entzungo duzu.</li>
-            <li>Lehenik <strong>2 praktika-entsegu</strong> egingo dituzu zure erantzuna zuzena den ala ez ikusteko, zereginera ohitzeko.</li>
+            <li>Entsegu bakoitzean gurutze bat (<code>+</code>) agertuko da 500 ms-z, eta ondoren <strong>bi lerroko bertso-kupleta bat</strong> entzungo duzu (~9–11 s).</li>
+            <li>Audioa erreproduzitzen ari den bitartean gezi-teklak desgaituta egongo dira. Audioa amaitu bezain laster agertuko da galdera: <strong><em>Errimatzen du?</em></strong></li>
+            <li>Erantzun azkar teklatuko <strong>ezkerreko edo eskuineko geziekin</strong> (edo pantailako botoiekin):</li>
+          </ul>
+          <div class="keys-display" id="instructionsKeyMap">
+            <span id="instLeftKey"><strong>[← Ezker gezia]</strong> = Bai (Errima)</span>
+            <span id="instRightKey"><strong>[→ Eskuin gezia]</strong> = Ez (Ez du errimarik)</span>
+          </div>
+          <ul style="margin-top: 12px;">
+            <li><strong>Kontuz:</strong> <strong>1500 ms (1,5 s)</strong> dituzu erantzuteko. Denbora pasatzen bada, <em>Beranduegi!</em> mezua agertuko da eta hurrengo kupletara pasatuko gara.</li>
+            <li>Lehenik <strong>2 praktika-entsegu</strong> egingo dituzu feedbackarekin; gero 89 entsegu nagusiak jarraian.</li>
           </ul>
         </div>
 
         <div class="action-area">
-          <button id="btnStartPractice" class="btn-action">
-            <span id="startPracticeLabel">HASI PRAKTIKA</span>
-            <span class="key-hint">[Zuriunea]</span>
+          <button type="button" id="btnStartPractice" class="btn-action" disabled>
+            <span id="startPracticeLabel">AUDIOAK KARGATZEN...</span>
+            <span class="key-hint" id="startPracticeHint"></span>
           </button>
         </div>
       </section>
 
-      <!-- SCREEN 2: Audio Playing (Fixation Cross) -->
+      <!-- SCREEN 4: Listening / Fixation Cross -->
       <section id="screenListening" class="screen-section">
-        <!-- Hidden fallback elements to ensure compatibility with cached scripts -->
-        <div id="listeningTrialMeta" style="display:none;" aria-hidden="true"></div>
-        <div id="listeningStatus" style="display:none;" aria-hidden="true"></div>
-        <div id="audioProgressBar" style="display:none;" aria-hidden="true"></div>
-
-        <!-- Standard Laboratory Fixation Cross -->
         <div class="fixation-container">
           <div class="fixation-cross">+</div>
         </div>
       </section>
 
-      <!-- SCREEN 3: Decision Window (2000ms Deadline) -->
+      <!-- SCREEN 5: Decision Window (1500 ms Deadline) -->
       <section id="screenDecision" class="screen-section">
-        <div id="decisionTrialMeta" style="display:none;" aria-hidden="true"></div>
-
         <div class="decision-prompt-container">
-          <h2 class="decision-prompt" id="decisionPrompt">Errima egin dute?</h2>
+          <h2 class="decision-prompt" id="decisionPrompt">Errimatzen du?</h2>
         </div>
 
-        <!-- 2000ms Stark Deadline Bar -->
         <div class="deadline-track">
           <div class="deadline-fill" id="deadlineTimerBar"></div>
         </div>
-        <div class="deadline-text" id="deadlineLabel">2000 ms</div>
+        <div class="deadline-text" id="deadlineLabel">1500 ms</div>
 
         <div class="response-panel">
-          <button id="btnLeft" class="stark-key-btn btn-left-key">
-            <div class="key-name" id="leftKeyBadge">Ezker Shift</div>
+          <button type="button" id="btnLeft" class="stark-key-btn btn-left-key">
+            <div class="key-name" id="leftKeyBadge">← Ezker gezia</div>
             <div class="key-label" id="leftKeyMeaning">Bai (Errima)</div>
           </button>
-          
-          <button id="btnRight" class="stark-key-btn btn-right-key">
-            <div class="key-name" id="rightKeyBadge">Eskuin Shift</div>
+
+          <button type="button" id="btnRight" class="stark-key-btn btn-right-key">
+            <div class="key-name" id="rightKeyBadge">→ Eskuin gezia</div>
             <div class="key-label" id="rightKeyMeaning">Ez (Ez du errimarik)</div>
           </button>
         </div>
       </section>
 
-      <!-- SCREEN 4: Feedback (Practice Only) -->
+      <!-- SCREEN 6: Feedback (Practice outcomes + Main Experiment Timeout warning) -->
       <section id="screenFeedback" class="screen-section">
         <div class="feedback-text-title" id="feedbackTitle">ZUZENA</div>
-        <div class="feedback-rt" id="feedbackDetails">RT: 240 ms</div>
+        <div class="feedback-rt" id="feedbackDetails"></div>
       </section>
 
-      <!-- SCREEN 5: Intermission -->
+      <!-- SCREEN 7: Blank ITI (1000 ms) -->
+      <section id="screenBlankIti" class="screen-section" aria-hidden="true"></section>
+
+      <!-- SCREEN 8: Intermission (Practice -> 89 Main Couplets) -->
       <section id="screenIntermission" class="screen-section">
         <h2 class="page-title" id="intermissionTitle">Praktika Amaitu Da</h2>
         <p class="page-subtitle" id="intermissionSubtitle">
-          Orain esperimentu nagusia hasiko da (8 entsegu).<br>
-          Hemendik aurrera ez da itzulirik emango.
+          Orain esperimentu nagusia hasiko da (<strong>89 bertso-kupleta</strong>, ~15–18 minutu jarraian).<br>
+          Hemendik aurrera ez da erantzun zuzenik erakutsiko (bakarrik <em>Beranduegi!</em> abisua 1,5 s gaindituz gero).
         </p>
 
         <div class="reminder-box">
-          <div class="reminder-title" id="reminderHeading">Teklen konfigurazioa:</div>
+          <div class="reminder-title">Teklen konfigurazioa:</div>
           <div class="reminder-keys" id="reminderKeysText">
-            <div>[Ezker Shift] → Bai, errima dute</div>
-            <div>[Eskuin Shift] → Ez, ez dute errimarik</div>
+            <div id="remLeftKey">[← Ezker gezia] → Bai (Errima)</div>
+            <div id="remRightKey">[→ Eskuin gezia] → Ez (Ez du errimarik)</div>
           </div>
         </div>
 
         <div class="action-area">
-          <button id="btnStartExperiment" class="btn-action">
+          <button type="button" id="btnStartExperiment" class="btn-action">
             <span id="startExpLabel">HASI ESPERIMENTUA</span>
             <span class="key-hint">[Zuriunea]</span>
           </button>
         </div>
       </section>
 
-      <!-- SCREEN 6: Thank you & Export CSV -->
+      <!-- SCREEN 9: Completion, Auto-Upload Status & CSV Fallback -->
       <section id="screenResults" class="screen-section">
         <h2 class="page-title" id="resultsTitle">Mila esker parte hartzeagatik!</h2>
         <p class="page-subtitle" id="resultsSubtitle">
-          Esperimentua amaitu da. Datuak ondo erregistratu dira.
+          Esperimentua amaitu da.
         </p>
 
-        <!-- Step-by-step export card -->
-        <div class="export-card">
+        <div class="upload-banner" id="uploadBanner" role="status" aria-live="polite" style="display:none;">
+          <span id="uploadStatusText">Emaitzak bidaltzen...</span>
+          <button type="button" id="btnRetryUpload" class="btn-secondary" style="display:none;">Saiatu berriro bidaltzen</button>
+        </div>
+
+        <div class="export-card" id="manualExportCard">
           <div class="export-step">
             <div class="step-badge">1</div>
             <div class="step-content">
               <h3>Deskargatu CSV fitxategia</h3>
-              <p>Egin klik botoi honetan zure emaitzak fitxategi batean gordetzeko:</p>
-              <button id="btnDownloadCsv" class="btn-action btn-download-primary">
+              <p id="manualExportNote">Sakatu botoia zure emaitzen CSV fitxategia ordenagailuan gordetzeko:</p>
+              <button type="button" id="btnDownloadCsv" class="btn-action btn-download-primary">
                 <span id="downloadCsvLabel">⬇ DESKARGATU CSV</span>
               </button>
             </div>
           </div>
 
-          <div class="export-step">
+          <div class="export-step" id="manualSendStep">
             <div class="step-badge">2</div>
             <div class="step-content">
-              <h3>Bidali fitxategia Mikhaeli</h3>
-              <p>Mesedez, bidali deskargatutako CSV fitxategia honako bide hauetako baten bidez:</p>
-              
+              <h3 id="manualSendTitle">Bidali fitxategia Mikhaeli</h3>
+              <p id="manualSendNote">Ondoren, bidali deskargatutako CSV fitxategia honako bide hauetako batez:</p>
               <div class="send-options-row">
-                <a id="btnSendEmail" href="mailto:mikhael2@illinois.edu" class="btn-send btn-email">
+                <a id="btnSendEmail" href="mailto:mikhaelhayes@icloud.com" class="btn-send btn-email">
                   <span>✉ Posta elektronikoz bidali</span>
                 </a>
-                
                 <a id="btnSendWhatsapp" href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="btn-send btn-whatsapp">
                   <span>💬 WhatsApp bidez bidali</span>
                 </a>
               </div>
-
               <div class="email-direct-info">
-                <span>Helbide elektronikoa: <strong>mikhael2@illinois.edu</strong></span>
+                <span>Helbide elektronikoa: <strong>mikhaelhayes@icloud.com</strong></span>
                 <span class="attachment-hint">(Gogoratu deskargatutako CSV fitxategia mezuan atxikitzea)</span>
               </div>
             </div>
           </div>
-        </div>
-
-        <!-- Hidden fallback elements to ensure script compatibility -->
-        <div id="statTrialsCount" style="display:none;" aria-hidden="true"></div>
-        <div id="statMeanRt" style="display:none;" aria-hidden="true"></div>
-        <div id="statTimeouts" style="display:none;" aria-hidden="true"></div>
-        <table style="display:none;" aria-hidden="true"><tbody id="resultsTableBody"></tbody></table>
-
-        <div class="action-row" style="margin-top: 20px;">
-          <button id="btnRestart" class="btn-secondary">
-            <span id="restartLabel">Hasierara itzuli</span>
-          </button>
         </div>
       </section>
 
     </main>
   </div>
 
-  <script src="app.js?v=8"></script>
+  <script src="stimuli.js?v=12"></script>
+  <script src="app.js?v=14"></script>
 </body>
 </html>

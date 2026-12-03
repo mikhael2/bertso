@@ -1,291 +1,382 @@
 /**
- * Bertso Errima-erabaki Lana - Web Demoa
- * 750 ms-ko errima-erabaki azkarraren paradigma (Knoop et al., 2021 egokitzapena)
+ * Errima-erabaki Lana — Speeded Basque Rhyme Verification Task
+ * Aligned with OSF Preregistration (89 stimuli + 2 practice, 500 ms fixation,
+ * 1500 ms post-audio deadline, 800 ms timeout warning, 1000 ms blank ITI,
+ * ArrowLeft/ArrowRight counterbalanced 50/50, constrained pseudorandomization).
  */
 
-// --- 1. Stimuli & Conditions Configuration ---
-const PRACTICE_TRIALS = [
-  {
-    audio_file: "stimuli/src_A_1_d3_perfect_p10.mp3",
-    correct_key: "b",
-    depth: "3",
-    rhyme_type: "perfect",
-    puntua1: "ona",
-    puntua2: "birramona",
-    bertsolari: "Eli Pagola",
-    neurri: "lau_puntuko_txikia",
-    is_practice: true
-  },
-  {
-    audio_file: "stimuli/src_A_1_catch_p17.mp3",
-    correct_key: "e",
-    depth: "catch",
-    rhyme_type: "catch",
-    puntua1: "nadila",
-    puntua2: "ezkero",
-    bertsolari: "Eli Pagola",
-    neurri: "lau_puntuko_txikia",
-    is_practice: true
-  }
-];
+// ============================================================================
+// 1. OPTIONAL AUTO-UPLOAD ENDPOINTS (leave blank to use CSV download/email)
+// - DataPipe (https://pipe.jspsych.org -> link Google Drive/Zenodo): paste ID
+// - OR Google Apps Script Web App URL (see google_apps_script_receiver.gs)
+// ============================================================================
+const DATAPIPE_EXPERIMENT_ID = "";
+const GOOGLE_SCRIPT_URL = "";
 
-const EXPERIMENTAL_TRIALS = [
-  {
-    audio_file: "stimuli/src_A_1_d4_perfect_p13.mp3",
-    correct_key: "b",
-    depth: "4",
-    rhyme_type: "perfect",
-    puntua1: "antzeman",
-    puntua2: "deman",
-    bertsolari: "Miren Amuriza",
-    neurri: "lau_puntuko_txikia",
-    is_practice: false
-  },
-  {
-    audio_file: "stimuli/src_A_1_d5_perfect_p21.mp3",
-    correct_key: "b",
-    depth: "5",
-    rhyme_type: "perfect",
-    puntua1: "horrekin",
-    puntua2: "berrekin",
-    bertsolari: "Miren Amuriza",
-    neurri: "lau_puntuko_txikia",
-    is_practice: false
-  },
-  {
-    audio_file: "stimuli/src_A_1_d4_place0_p07.mp3",
-    correct_key: "b",
-    depth: "4",
-    rhyme_type: "place0",
-    puntua1: "etzan hor",
-    puntua2: "nator",
-    bertsolari: "Miren Amuriza",
-    neurri: "lau_puntuko_txikia",
-    is_practice: false
-  },
-  {
-    audio_file: "stimuli/src_A_1_d3_place0_p11.mp3",
-    correct_key: "b",
-    depth: "3",
-    rhyme_type: "place0",
-    puntua1: "birramona",
-    puntua2: "forma",
-    bertsolari: "Eli Pagola",
-    neurri: "lau_puntuko_txikia",
-    is_practice: false
-  },
-  {
-    audio_file: "stimuli/src_A_1_d3_place_p01.mp3",
-    correct_key: "e",
-    depth: "3",
-    rhyme_type: "place",
-    puntua1: "jota",
-    puntua2: "opa",
-    bertsolari: "Eli Pagola",
-    neurri: "lau_puntuko_txikia",
-    is_practice: false
-  },
-  {
-    audio_file: "stimuli/src_A_1_d4_place_p17.mp3",
-    correct_key: "e",
-    depth: "4",
-    rhyme_type: "place",
-    puntua1: "nadila",
-    puntua2: "borobila",
-    bertsolari: "Eli Pagola",
-    neurri: "lau_puntuko_txikia",
-    is_practice: false
-  },
-  {
-    audio_file: "stimuli/src_A_1_d5_manner_p22.mp3",
-    correct_key: "e",
-    depth: "5",
-    rhyme_type: "manner",
-    puntua1: "berrekin",
-    puntua2: "zurekin",
-    bertsolari: "Miren Amuriza",
-    neurri: "lau_puntuko_txikia",
-    is_practice: false
-  },
-  {
-    audio_file: "stimuli/src_A_1_catch_p24.mp3",
-    correct_key: "e",
-    depth: "catch",
-    rhyme_type: "catch",
-    puntua1: "haurrekin",
-    puntua2: "balego",
-    bertsolari: "Miren Amuriza",
-    neurri: "lau_puntuko_txikia",
-    is_practice: false
-  }
-];
+// ============================================================================
+// 2. TIMING & PARADIGM CONSTANTS
+// ============================================================================
+const FIXATION_MS = 500;
+const DECISION_DEADLINE_MS = 1500;
+const TIMEOUT_WARNING_MS = 800;
+const PRACTICE_FEEDBACK_MS = 1200;
+const ITI_MS = 1000;
+
+// ============================================================================
+// 3. STATE
+// ============================================================================
+const params = new URLSearchParams(window.location.search);
+const participantId = (params.get("pid") || generateParticipantId()).replace(/[^a-zA-Z0-9_-]/g, "");
+const forcedGroup = params.get("group");
+const assignedGroup = (forcedGroup === "A" || forcedGroup === "B")
+  ? forcedGroup
+  : (Math.random() < 0.5 ? "A" : "B");
+
+// Counterbalanced arrow key mapping:
+// Group A: ArrowLeft = bai, ArrowRight = ez
+// Group B: ArrowLeft = ez,  ArrowRight = bai
+const KEY_MAP = assignedGroup === "A"
+  ? { left: "bai", right: "ez" }
+  : { left: "ez",  right: "bai" };
+
+const KEY_TEXT = {
+  bai: "Bai (Errima)",
+  ez: "Ez (Ez du errimarik)",
+};
+
+let participantMeta = {
+  participant_id: participantId,
+  group: assignedGroup,
+  age: "",
+  gender: "",
+  dialect: "",
+  bertsolaritza_1to7: "",
+  headphones: "",
+};
 
 let allTrials = [];
-const fixedGroup = "A"; // Ezker Shift = Bai / Eskuin Shift = Ez
-const DECISION_DEADLINE_MS = 2000; // 2000 ms-ko epea
-
-// --- 2. Experiment State Variables ---
 let currentTrialIndex = -1;
 let currentTrial = null;
 let trialStartTime = null;
 let deadlineTimeoutId = null;
-let isAcceptingResponse = false;
-let isPostAudioBuffer = false;
-let pendingBufferedResponse = null;
+let sequenceTimerId = null;
+let phase = "idle"; // idle | fixation | playing | decision | feedback | iti
+let earlyPressCount = 0;
 let recordedData = [];
-let audioPlayer = new Audio();
+let latestCsvString = "";
 
-// --- 3. DOM Elements ---
+const audioCache = new Map(); // audio_file -> objectURL
+let preloadStarted = false;
+let audioPlayer = new Audio();
+const VOLUME_TEST_FILE = "stimuli/practice/bai_demo.mp3?v=12";
+let volumeTestAudio = new Audio(VOLUME_TEST_FILE);
+let isVolumeTesting = false;
+
+// ============================================================================
+// 4. DOM REFERENCES
+// ============================================================================
 const screens = {
-  intro: document.getElementById("screenIntro"),
+  consent: document.getElementById("screenConsent"),
+  questionnaire: document.getElementById("screenQuestionnaire"),
   practiceInstructions: document.getElementById("screenPracticeInstructions"),
   listening: document.getElementById("screenListening"),
   decision: document.getElementById("screenDecision"),
   feedback: document.getElementById("screenFeedback"),
+  blankIti: document.getElementById("screenBlankIti"),
   intermission: document.getElementById("screenIntermission"),
-  results: document.getElementById("screenResults")
+  results: document.getElementById("screenResults"),
 };
 
-const elParticipantId = document.getElementById("participantId");
-const elBtnToIntroInstructions = document.getElementById("btnToIntroInstructions");
-const elBtnStartPractice = document.getElementById("btnStartPractice");
-const elBtnStartExperiment = document.getElementById("btnStartExperiment");
-const elBtnRestart = document.getElementById("btnRestart");
-const elBtnDownloadCsv = document.getElementById("btnDownloadCsv");
+const elTopBar = document.querySelector(".top-bar");
+const elPreloadPill = document.getElementById("preloadPill");
+const elConsentForm = document.getElementById("consentForm");
+const elConsentError = document.getElementById("consentError");
+const elQuestForm = document.getElementById("questionnaireForm");
+const elQuestError = document.getElementById("questError");
 
-// Trial visual elements
-const elListeningTrialMeta = document.getElementById("listeningTrialMeta");
-const elDecisionTrialMeta = document.getElementById("decisionTrialMeta");
-const elAudioProgressBar = document.getElementById("audioProgressBar");
+const elBtnVolumeTest = document.getElementById("btnVolumeTest");
+const elVolumeBtnLabel = document.getElementById("volumeBtnLabel");
+const elBtnStartPractice = document.getElementById("btnStartPractice");
+const elStartPracticeLabel = document.getElementById("startPracticeLabel");
+const elStartPracticeHint = document.getElementById("startPracticeHint");
+
+const elInstLeftKey = document.getElementById("instLeftKey");
+const elInstRightKey = document.getElementById("instRightKey");
+const elRemLeftKey = document.getElementById("remLeftKey");
+const elRemRightKey = document.getElementById("remRightKey");
+const elLeftKeyMeaning = document.getElementById("leftKeyMeaning");
+const elRightKeyMeaning = document.getElementById("rightKeyMeaning");
+
 const elDeadlineTimerBar = document.getElementById("deadlineTimerBar");
 const elBtnLeft = document.getElementById("btnLeft");
 const elBtnRight = document.getElementById("btnRight");
-
-// Feedback elements
 const elFeedbackTitle = document.getElementById("feedbackTitle");
 const elFeedbackDetails = document.getElementById("feedbackDetails");
+const elBtnStartExperiment = document.getElementById("btnStartExperiment");
 
-// Results elements
-const elStatTrialsCount = document.getElementById("statTrialsCount");
-const elStatMeanRt = document.getElementById("statMeanRt");
-const elStatTimeouts = document.getElementById("statTimeouts");
-const elResultsTableBody = document.getElementById("resultsTableBody");
+const elUploadBanner = document.getElementById("uploadBanner");
+const elUploadStatusText = document.getElementById("uploadStatusText");
+const elBtnRetryUpload = document.getElementById("btnRetryUpload");
+const elManualExportNote = document.getElementById("manualExportNote");
+const elManualSendStep = document.getElementById("manualSendStep");
+const elManualSendTitle = document.getElementById("manualSendTitle");
+const elManualSendNote = document.getElementById("manualSendNote");
+const elBtnDownloadCsv = document.getElementById("btnDownloadCsv");
+const elBtnSendEmail = document.getElementById("btnSendEmail");
+const elBtnSendWhatsapp = document.getElementById("btnSendWhatsapp");
 
-// --- 4. Helper Functions ---
-function setScreen(screenName) {
-  Object.values(screens).forEach(screen => {
-    if (screen) screen.classList.remove("active");
+// ============================================================================
+// 5. HELPERS & CONSTRAINED PSEUDORANDOMIZATION
+// ============================================================================
+function generateParticipantId() {
+  const d = new Date();
+  const stamp = [
+    String(d.getFullYear()).slice(-2),
+    String(d.getMonth() + 1).padStart(2, "0"),
+    String(d.getDate()).padStart(2, "0"),
+  ].join("");
+  const rand = Math.random().toString(36).slice(2, 6).toUpperCase();
+  return `B_${stamp}_${rand}`;
+}
+
+function setScreen(name) {
+  Object.values(screens).forEach((s) => {
+    if (s) s.classList.remove("active");
   });
-  if (screens[screenName]) {
-    screens[screenName].classList.add("active");
-  } else {
-    console.error("Unknown screen:", screenName);
+  if (screens[name]) {
+    screens[name].classList.add("active");
   }
-  const elTopBar = document.querySelector(".top-bar");
+  const hideBar = ["listening", "decision", "feedback", "blankIti"].includes(name);
   if (elTopBar) {
-    if (["listening", "decision", "feedback"].includes(screenName)) {
-      elTopBar.classList.add("hidden");
-    } else {
-      elTopBar.classList.remove("hidden");
+    elTopBar.classList.toggle("hidden", hideBar);
+  }
+}
+
+function applyKeyMappingLabels() {
+  const leftLabel = KEY_TEXT[KEY_MAP.left];
+  const rightLabel = KEY_TEXT[KEY_MAP.right];
+
+  elLeftKeyMeaning.textContent = leftLabel;
+  elRightKeyMeaning.textContent = rightLabel;
+
+  elInstLeftKey.textContent = "";
+  const strongL = document.createElement("strong");
+  strongL.textContent = "[← Ezker gezia]";
+  elInstLeftKey.append(strongL, ` = ${leftLabel}`);
+
+  elInstRightKey.textContent = "";
+  const strongR = document.createElement("strong");
+  strongR.textContent = "[→ Eskuin gezia]";
+  elInstRightKey.append(strongR, ` = ${rightLabel}`);
+
+  elRemLeftKey.textContent = `[← Ezker gezia] → ${leftLabel}`;
+  elRemRightKey.textContent = `[→ Eskuin gezia] → ${rightLabel}`;
+}
+
+function shuffleInPlace(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function isValidCandidate(seq, cand) {
+  const n = seq.length;
+  if (n === 0) return true;
+  const prev = seq[n - 1];
+
+  // No back-to-back identical series/prompt line
+  if (cand.series_id === prev.series_id) return false;
+
+  // No immediate consecutive trials of the same slant type (Place/Voicing/Manner)
+  const slantTypes = ["Place", "Voicing", "Manner"];
+  if (slantTypes.includes(cand.rhyme_type) && cand.rhyme_type === prev.rhyme_type) {
+    return false;
+  }
+
+  // Max 3 consecutive same depth or same rhyme_type
+  if (n >= 3) {
+    if (
+      seq[n - 1].depth === cand.depth &&
+      seq[n - 2].depth === cand.depth &&
+      seq[n - 3].depth === cand.depth
+    ) {
+      return false;
+    }
+    if (
+      seq[n - 1].rhyme_type === cand.rhyme_type &&
+      seq[n - 2].rhyme_type === cand.rhyme_type &&
+      seq[n - 3].rhyme_type === cand.rhyme_type
+    ) {
+      return false;
     }
   }
+  return true;
 }
 
-function getParticipantNumber() {
-  const digits = elParticipantId ? elParticipantId.value.replace(/\D/g, "") : "01";
-  if (!digits) return "01";
-  return digits.padStart(2, "0").slice(-2);
+function generateConstrainedOrder(items) {
+  for (let attempt = 0; attempt < 250; attempt++) {
+    const remaining = shuffleInPlace([...items]);
+    const seq = [];
+    let stuck = false;
+
+    while (remaining.length > 0) {
+      const validIndices = [];
+      for (let i = 0; i < remaining.length; i++) {
+        if (isValidCandidate(seq, remaining[i])) {
+          validIndices.push(i);
+        }
+      }
+      if (validIndices.length === 0) {
+        stuck = true;
+        break;
+      }
+      // Slight preference for placing harder-to-place slant items early without losing randomness
+      const pickIdx = validIndices[Math.floor(Math.random() * Math.min(validIndices.length, 6))];
+      seq.push(remaining.splice(pickIdx, 1)[0]);
+    }
+    if (!stuck) return seq;
+  }
+  // Safe fallback if unconstrained edge arises (should not happen on 89 balanced items)
+  return shuffleInPlace([...items]);
 }
 
-function isLeftShiftKey(e) {
-  return e.code === "ShiftLeft" || (e.key === "Shift" && e.location === 1);
-}
-
-function isRightShiftKey(e) {
-  return e.code === "ShiftRight" || (e.key === "Shift" && e.location === 2);
-}
-
-// --- 5. Trial Execution Flow ---
 function buildTrialList() {
-  allTrials = [
-    ...PRACTICE_TRIALS.map((t, i) => ({ ...t, practice_index: i + 1 })),
-    ...EXPERIMENTAL_TRIALS.map((t, i) => ({ ...t, exp_index: i + 1 }))
-  ];
+  const practice = window.PRACTICE_TRIALS.map((t, i) => ({
+    ...t,
+    is_practice: true,
+    order_pos: i + 1,
+  }));
+  const exp = generateConstrainedOrder(window.EXPERIMENTAL_TRIALS).map((t, i) => ({
+    ...t,
+    is_practice: false,
+    order_pos: i + 1,
+  }));
+  allTrials = [...practice, ...exp];
 }
 
+// ============================================================================
+// 6. AUDIO PRELOADING
+// ============================================================================
+async function preloadSingle(path) {
+  if (audioCache.has(path)) return audioCache.get(path);
+  try {
+    const resp = await fetch(path, { cache: "force-cache" });
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    const blob = await resp.blob();
+    const url = URL.createObjectURL(blob);
+    audioCache.set(path, url);
+    return url;
+  } catch (err) {
+    // Fallback to direct path if fetch/CORS fails on file:// opening
+    audioCache.set(path, path);
+    return path;
+  }
+}
+
+async function startPreloadPipeline() {
+  if (preloadStarted) return;
+  preloadStarted = true;
+
+  const priorityList = [
+    ...window.PRACTICE_TRIALS.map((t) => t.audio_file),
+    ...allTrials.slice(window.PRACTICE_TRIALS.length, window.PRACTICE_TRIALS.length + 8).map((t) => t.audio_file),
+  ];
+  const restList = allTrials.slice(window.PRACTICE_TRIALS.length + 8).map((t) => t.audio_file);
+
+  let loaded = 0;
+  const total = allTrials.length;
+
+  const updateProgress = (priorityDone) => {
+    if (elPreloadPill) {
+      elPreloadPill.textContent = loaded >= total
+        ? `Audioak prest (${total}/${total})`
+        : `Audioak kargatzen: ${loaded}/${total}`;
+      elPreloadPill.classList.toggle("ready", loaded >= total);
+    }
+    if (priorityDone && elBtnStartPractice && elBtnStartPractice.disabled) {
+      elBtnStartPractice.disabled = false;
+      elStartPracticeLabel.textContent = "HASI PRAKTIKA";
+      elStartPracticeHint.textContent = "[Zuriunea]";
+    }
+  };
+
+  await Promise.all(
+    priorityList.map((p) =>
+      preloadSingle(p).then(() => {
+        loaded++;
+        updateProgress(false);
+      })
+    )
+  );
+  updateProgress(true);
+
+  // Background batches of 6 for remaining couplets
+  for (let i = 0; i < restList.length; i += 6) {
+    const batch = restList.slice(i, i + 6);
+    await Promise.all(
+      batch.map((p) =>
+        preloadSingle(p).then(() => {
+          loaded++;
+          updateProgress(true);
+        })
+      )
+    );
+  }
+}
+
+// ============================================================================
+// 7. TRIAL EXECUTION FLOW
+// ============================================================================
 function startPractice() {
-  buildTrialList();
+  stopVolumeTest();
   recordedData = [];
   currentTrialIndex = 0;
   runTrial(currentTrialIndex);
 }
 
 function startExperiment() {
-  currentTrialIndex = PRACTICE_TRIALS.length;
+  currentTrialIndex = window.PRACTICE_TRIALS.length;
   runTrial(currentTrialIndex);
 }
 
 function runTrial(index) {
   if (index >= allTrials.length) {
-    showResults();
+    finishExperiment();
     return;
   }
 
   currentTrial = allTrials[index];
-  isAcceptingResponse = false;
-  isPostAudioBuffer = false;
-  pendingBufferedResponse = null;
-
-  // Immediately transition screen to listening (fixation cross)
+  earlyPressCount = 0;
+  phase = "fixation";
   setScreen("listening");
 
-  if (elListeningTrialMeta) elListeningTrialMeta.textContent = "";
-  if (elDecisionTrialMeta) elDecisionTrialMeta.textContent = "";
-  if (elAudioProgressBar) elAudioProgressBar.style.width = "0%";
-
-  audioPlayer.src = currentTrial.audio_file;
+  const resolvedSrc = audioCache.get(currentTrial.audio_file) || currentTrial.audio_file;
+  audioPlayer.src = resolvedSrc;
   audioPlayer.currentTime = 0;
 
-  audioPlayer.ontimeupdate = () => {
-    if (audioPlayer.duration && elAudioProgressBar) {
-      const pct = (audioPlayer.currentTime / audioPlayer.duration) * 100;
-      elAudioProgressBar.style.width = `${pct}%`;
-    }
-  };
-
-  audioPlayer.onended = () => {
-    if (elAudioProgressBar) elAudioProgressBar.style.width = "100%";
-    isPostAudioBuffer = true;
-    setTimeout(() => {
-      isPostAudioBuffer = false;
+  clearTimeout(sequenceTimerId);
+  sequenceTimerId = setTimeout(() => {
+    phase = "playing";
+    audioPlayer.onended = () => {
       startDecisionWindow();
-    }, 50);
-  };
-
-  audioPlayer.onerror = (e) => {
-    console.error("Audio playback error:", e);
-    setTimeout(() => {
+    };
+    audioPlayer.onerror = (err) => {
+      console.error("Audio playback error:", currentTrial.audio_file, err);
       startDecisionWindow();
-    }, 1500);
-  };
-
-  audioPlayer.play().catch(err => {
-    console.warn("Audio play prevented:", err);
-  });
+    };
+    audioPlayer.play().catch((err) => {
+      console.warn("Audio playback blocked:", err);
+    });
+  }, FIXATION_MS);
 }
 
 function startDecisionWindow() {
+  if (phase !== "playing" && phase !== "fixation") return;
+  phase = "decision";
   setScreen("decision");
-  isAcceptingResponse = true;
   trialStartTime = performance.now();
-
-  // If a response was pressed during the 50ms buffer right at audio offset, handle immediately
-  if (pendingBufferedResponse) {
-    const bufferedKey = pendingBufferedResponse;
-    pendingBufferedResponse = null;
-    handleResponse(bufferedKey, false, 20);
-    return;
-  }
 
   elDeadlineTimerBar.style.transition = "none";
   elDeadlineTimerBar.style.transform = "scaleX(1)";
@@ -295,253 +386,344 @@ function startDecisionWindow() {
 
   clearTimeout(deadlineTimeoutId);
   deadlineTimeoutId = setTimeout(() => {
-    if (isAcceptingResponse) {
+    if (phase === "decision") {
       handleResponse(null, true);
     }
   }, DECISION_DEADLINE_MS);
 }
 
-function handleResponse(chosenKeyMeaning, timedOut = false, forcedRt = null) {
-  if (!isAcceptingResponse) return;
-  isAcceptingResponse = false;
+function handleResponse(chosenChoice, timedOut = false) {
+  if (phase !== "decision") return;
   clearTimeout(deadlineTimeoutId);
+  phase = "feedback";
 
-  const rt = timedOut 
-    ? DECISION_DEADLINE_MS 
-    : (forcedRt !== null ? forcedRt : Math.round(performance.now() - trialStartTime));
+  const rtMs = timedOut ? "" : Math.round(performance.now() - trialStartTime);
+  const accepted = timedOut ? "" : (chosenChoice === "bai" ? 1 : 0);
 
-  const correctKey = currentTrial.correct_key;
-  const isCorrect = (!timedOut) && (chosenKeyMeaning === correctKey);
+  let isCorrectCatch = "";
+  if (currentTrial.is_catch) {
+    isCorrectCatch = (!timedOut && chosenChoice === "ez") ? 1 : 0;
+  }
 
-  const participantIdVal = getParticipantNumber();
+  let isPracticeCorrect = false;
+  if (currentTrial.is_practice && !timedOut) {
+    isPracticeCorrect = chosenChoice === currentTrial.expected_response;
+  }
 
-  const trialRecord = {
+  recordedData.push({
+    participant_id: participantMeta.participant_id,
+    group: participantMeta.group,
+    age: participantMeta.age,
+    gender: participantMeta.gender,
+    dialect: participantMeta.dialect,
+    bertsolaritza_1to7: participantMeta.bertsolaritza_1to7,
+    headphones: participantMeta.headphones,
     trial_index: currentTrialIndex + 1,
     is_practice: currentTrial.is_practice ? 1 : 0,
-    participant: participantIdVal,
-    group: fixedGroup,
-    audio_file: currentTrial.audio_file,
+    couplet_id: currentTrial.couplet_id,
+    series_id: currentTrial.series_id,
     depth: currentTrial.depth,
     rhyme_type: currentTrial.rhyme_type,
-    puntua1: currentTrial.puntua1,
-    puntua2: currentTrial.puntua2,
-    bertsolari: currentTrial.bertsolari,
-    neurri: currentTrial.neurri,
-    correct_key: correctKey,
-    response_key: chosenKeyMeaning || "TIMEOUT",
-    rt: rt,
+    chosen_choice: timedOut ? "TIMEOUT" : chosenChoice,
+    accepted: accepted,
+    rt_ms: rtMs,
     timed_out: timedOut ? 1 : 0,
-    is_correct: isCorrect ? 1 : 0
-  };
+    is_correct_catch: isCorrectCatch,
+    early_presses: earlyPressCount,
+    timestamp_iso: new Date().toISOString(),
+  });
 
-  recordedData.push(trialRecord);
-
-  // In Practice: Give feedback on the 2 anchor trials
   if (currentTrial.is_practice) {
-    showPracticeFeedback(isCorrect, timedOut, rt);
+    showFeedbackScreen(isPracticeCorrect, timedOut, rtMs, PRACTICE_FEEDBACK_MS);
+  } else if (timedOut) {
+    showFeedbackScreen(false, true, "", TIMEOUT_WARNING_MS);
   } else {
-    // In Experimental trials: 400ms blank ISI, no trial feedback
-    setTimeout(() => {
-      advanceTrial();
-    }, 400);
+    runBlankIti();
   }
 }
 
-function showPracticeFeedback(isCorrect, timedOut, rt) {
+function showFeedbackScreen(isCorrect, timedOut, rtMs, durationMs) {
   setScreen("feedback");
-
   if (timedOut) {
     elFeedbackTitle.className = "feedback-text-title timeout";
-    elFeedbackTitle.textContent = "DENBORAZ KANPO (>2000 ms)";
-    elFeedbackDetails.textContent = "Erantzun 2000 ms baino lehen!";
+    elFeedbackTitle.textContent = "Beranduegi!";
+    elFeedbackDetails.textContent = "Erantzun 1,5 s baino lehen.";
   } else if (isCorrect) {
     elFeedbackTitle.className = "feedback-text-title correct";
     elFeedbackTitle.textContent = "ZUZENA";
-    elFeedbackDetails.textContent = `RT: ${rt} ms`;
+    elFeedbackDetails.textContent = `Erreakzio-denbora: ${rtMs} ms`;
   } else {
     elFeedbackTitle.className = "feedback-text-title incorrect";
     elFeedbackTitle.textContent = "OKERRA";
-    elFeedbackDetails.textContent = `RT: ${rt} ms`;
+    elFeedbackDetails.textContent = `Erreakzio-denbora: ${rtMs} ms`;
   }
 
-  setTimeout(() => {
+  clearTimeout(sequenceTimerId);
+  sequenceTimerId = setTimeout(() => {
+    runBlankIti();
+  }, durationMs);
+}
+
+function runBlankIti() {
+  phase = "iti";
+  setScreen("blankIti");
+  clearTimeout(sequenceTimerId);
+  sequenceTimerId = setTimeout(() => {
     advanceTrial();
-  }, 1200);
+  }, ITI_MS);
 }
 
 function advanceTrial() {
   currentTrialIndex++;
-  if (currentTrialIndex === PRACTICE_TRIALS.length) {
+  if (currentTrialIndex === window.PRACTICE_TRIALS.length) {
+    phase = "intermission";
     setScreen("intermission");
   } else {
     runTrial(currentTrialIndex);
   }
 }
 
-// --- 6. Results & CSV Export ---
-function showResults() {
-  setScreen("results");
-
-  const pid = getParticipantNumber();
-  const headers = recordedData.length > 0
-    ? Object.keys(recordedData[0]).join(",")
-    : "trial_index,is_practice,participant,group,audio_file,depth,rhyme_type,puntua1,puntua2,bertsolari,neurri,correct_key,response_key,rt,timed_out,is_correct";
-  const rows = recordedData.map(r => Object.values(r).map(v => typeof v === "string" && v.includes(",") ? `"${v}"` : v).join(","));
-  const csvContent = [headers, ...rows].join("\n");
-
-  // Dynamic Email link with prefilled subject and body (including raw data fallback)
-  const elBtnSendEmail = document.getElementById("btnSendEmail");
-  if (elBtnSendEmail) {
-    const emailSubject = encodeURIComponent(`Bertso Errima Ikerketa - Emaitzak [Parte-hartzailea ${pid}]`);
-    const emailBody = encodeURIComponent(
-      `Kaixo Mikhael,\n\nHemen dituzu nire bertso-errima esperimentuko emaitzak (Parte-hartzailea: ${pid}).\n\n(Deskargatutako CSV fitxategia mezu honetan atxikituta dago)\n\n--- Datuak ---\n${csvContent}\n`
-    );
-    elBtnSendEmail.href = `mailto:mikhael2@illinois.edu?subject=${emailSubject}&body=${emailBody}`;
+// ============================================================================
+// 8. CSV GENERATION & AUTO-UPLOAD
+// ============================================================================
+function csvEscape(val) {
+  if (val === null || val === undefined) return "";
+  const s = String(val);
+  if (s.includes(",") || s.includes('"') || s.includes("\n")) {
+    return `"${s.replace(/"/g, '""')}"`;
   }
-
-  // Dynamic WhatsApp link with prefilled message
-  const elBtnSendWhatsapp = document.getElementById("btnSendWhatsapp");
-  if (elBtnSendWhatsapp) {
-    const whatsappText = encodeURIComponent(
-      `Kaixo Mikhael! Hemen dituzu nire bertso-errima esperimentuko emaitzak (Parte-hartzailea: ${pid}). CSV fitxategia bidaltzen dizut.`
-    );
-    elBtnSendWhatsapp.href = `https://wa.me/?text=${whatsappText}`;
-  }
-
-  // Safe updates to hidden fallback elements
-  if (elStatTrialsCount) elStatTrialsCount.textContent = `${recordedData.length}`;
-  if (elStatMeanRt) elStatMeanRt.textContent = `-- ms`;
-  if (elStatTimeouts) elStatTimeouts.textContent = `0`;
-  if (elResultsTableBody) elResultsTableBody.innerHTML = "";
+  return s;
 }
 
-function abortToResults() {
-  audioPlayer.pause();
-  audioPlayer.currentTime = 0;
-  clearTimeout(deadlineTimeoutId);
-  isAcceptingResponse = false;
-  isPostAudioBuffer = false;
-  pendingBufferedResponse = null;
-  if (allTrials.length === 0) {
-    buildTrialList();
+function buildCsvString() {
+  if (recordedData.length === 0) return "";
+  const headers = Object.keys(recordedData[0]);
+  const lines = [
+    headers.join(","),
+    ...recordedData.map((r) => headers.map((h) => csvEscape(r[h])).join(",")),
+  ];
+  return lines.join("\n");
+}
+
+async function uploadData(csvStr, filename) {
+  if (DATAPIPE_EXPERIMENT_ID) {
+    const res = await fetch("https://pipe.jspsych.org/api/data/", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "*/*" },
+      body: JSON.stringify({
+        experimentID: DATAPIPE_EXPERIMENT_ID,
+        filename,
+        data: csvStr,
+      }),
+    });
+    if (!res.ok) throw new Error(`DataPipe HTTP ${res.status}`);
+    return "DataPipe";
   }
-  showResults();
+
+  if (GOOGLE_SCRIPT_URL) {
+    const res = await fetch(GOOGLE_SCRIPT_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        filename,
+        participant_id: participantMeta.participant_id,
+        csv: csvStr,
+      }),
+    });
+    if (!res.ok) throw new Error(`Google Script HTTP ${res.status}`);
+    return "Google";
+  }
+
+  return null;
+}
+
+async function attemptAutoUpload() {
+  const filename = `bertso_${participantMeta.participant_id}.csv`;
+  elBtnRetryUpload.style.display = "none";
+
+  if (!DATAPIPE_EXPERIMENT_ID && !GOOGLE_SCRIPT_URL) {
+    elUploadBanner.style.display = "none";
+    elManualExportNote.textContent = "Sakatu botoia zure emaitzen CSV fitxategia ordenagailuan gordetzeko:";
+    elManualSendTitle.textContent = "Bidali fitxategia Mikhaeli";
+    elManualSendNote.textContent = "Ondoren, bidali deskargatutako CSV fitxategia honako bide hauetako batez:";
+    return;
+  }
+
+  elUploadBanner.style.display = "flex";
+  elUploadBanner.className = "upload-banner";
+  elUploadStatusText.textContent = "Zure emaitzak automatikoki gordetzen ari gara...";
+
+  try {
+    await uploadData(latestCsvString, filename);
+    elUploadBanner.className = "upload-banner success";
+    elUploadStatusText.textContent =
+      "Zure erantzunak automatikoki gorde dira! Ez duzu besterik egin behar.";
+    elManualExportNote.textContent =
+      "Datuak dagoeneko gorde dira, baina nahi baduzu babes-kopia bat deskarga dezakezu:";
+    elManualSendStep.style.display = "none";
+  } catch (err) {
+    console.error("Auto upload failed:", err);
+    elUploadBanner.className = "upload-banner warning";
+    elUploadStatusText.textContent =
+      "Ezin izan dira datuak automatikoki bidali. Deskargatu CSV fitxategia eta bidali beheko bideetako batez.";
+    elManualExportNote.textContent =
+      "Babes-kopia gisa (bidalketa automatikoak huts egin du), deskargatu zure emaitzen CSV fitxategia:";
+    elManualSendTitle.textContent = "Bidali fitxategia Mikhaeli";
+    elManualSendNote.textContent =
+      "Bidalketa automatikoak huts egin du; bidali deskargatutako CSV fitxategia honako bide hauetako batez:";
+    elBtnRetryUpload.style.display = "inline-block";
+  }
+}
+
+function finishExperiment() {
+  phase = "done";
+  setScreen("results");
+  latestCsvString = buildCsvString();
+
+  const pid = participantMeta.participant_id;
+  const emailSubject = encodeURIComponent(`Bertso Errima Ikerketa - Emaitzak [${pid}]`);
+  const emailBody = encodeURIComponent(
+    `Kaixo Mikhael,\n\nHemen dituzu nire bertso-errima esperimentuko emaitzak (${pid}).\n\n(Deskargatutako CSV fitxategia mezu honetan atxikita dago.)\n\n--- Datuak ---\n${latestCsvString}\n`
+  );
+  elBtnSendEmail.href = `mailto:mikhaelhayes@icloud.com?subject=${emailSubject}&body=${emailBody}`;
+
+  const whatsappText = encodeURIComponent(
+    `Kaixo Mikhael! Bertso-errima esperimentua amaitu dut (${pid}). Deskargatutako CSV fitxategia bidaltzen dizut.`
+  );
+  elBtnSendWhatsapp.href = `https://wa.me/?text=${whatsappText}`;
+
+  attemptAutoUpload();
 }
 
 function downloadCsv() {
-  const headers = recordedData.length > 0
-    ? Object.keys(recordedData[0]).join(",")
-    : "trial_index,is_practice,participant,group,audio_file,depth,rhyme_type,puntua1,puntua2,bertsolari,neurri,correct_key,response_key,rt,timed_out,is_correct";
-  const rows = recordedData.map(r => Object.values(r).map(v => typeof v === "string" && v.includes(",") ? `"${v}"` : v).join(","));
-  const csvContent = "data:text/csv;charset=utf-8," + [headers, ...rows].join("\n");
-  
-  const encodedUri = encodeURI(csvContent);
+  const csvStr = latestCsvString || buildCsvString();
+  const blob = new Blob([csvStr], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
-  const pid = getParticipantNumber();
-  link.setAttribute("href", encodedUri);
-  link.setAttribute("download", `bertso_rhyme_${pid}_${Date.now()}.csv`);
+  link.href = url;
+  link.download = `bertso_${participantMeta.participant_id}.csv`;
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
+  URL.revokeObjectURL(url);
 }
 
-// --- 7. Event Listeners & Keyboard Handling ---
-function goToPracticeInstructions() {
-  setScreen("practiceInstructions");
+// ============================================================================
+// 9. VOLUME TEST & UI EVENT LISTENERS
+// ============================================================================
+function stopVolumeTest() {
+  if (isVolumeTesting) {
+    volumeTestAudio.pause();
+    volumeTestAudio.currentTime = 0;
+    isVolumeTesting = false;
+    elVolumeBtnLabel.textContent = "🔊 Probatu bolumena";
+  }
 }
+
+elBtnVolumeTest.addEventListener("click", () => {
+  if (isVolumeTesting) {
+    stopVolumeTest();
+    return;
+  }
+  isVolumeTesting = true;
+  elVolumeBtnLabel.textContent = "⏹ Gelditu lagina";
+  const resolvedVolSrc = audioCache.get(VOLUME_TEST_FILE) || VOLUME_TEST_FILE;
+  if (resolvedVolSrc.startsWith("blob:") && volumeTestAudio.src !== resolvedVolSrc) {
+    volumeTestAudio.src = resolvedVolSrc;
+  }
+  volumeTestAudio.currentTime = 0;
+  volumeTestAudio.onended = () => {
+    isVolumeTesting = false;
+    elVolumeBtnLabel.textContent = "🔊 Probatu bolumena";
+  };
+  volumeTestAudio.play().catch((err) => {
+    console.warn("Volume test error:", err);
+    stopVolumeTest();
+  });
+});
+
+elConsentForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  if (!elConsentForm.checkValidity()) {
+    elConsentError.textContent = "Mesedez, markatu hiru laukiak jarraitu ahal izateko.";
+    return;
+  }
+  elConsentError.textContent = "";
+  setScreen("questionnaire");
+  startPreloadPipeline();
+});
+
+elQuestForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  if (!elQuestForm.checkValidity()) {
+    elQuestError.textContent = "Mesedez, bete eremu guztiak jarraitu aurretik (adina 18–110 artean).";
+    return;
+  }
+  elQuestError.textContent = "";
+  const skillEl = document.querySelector('input[name="bertsoSkill"]:checked');
+  participantMeta = {
+    ...participantMeta,
+    age: document.getElementById("inputAge").value.trim(),
+    gender: document.getElementById("selectGender").value,
+    dialect: document.getElementById("selectDialect").value,
+    bertsolaritza_1to7: skillEl ? skillEl.value : "",
+    headphones: document.getElementById("selectHeadphones").value,
+  };
+  setScreen("practiceInstructions");
+  startPreloadPipeline();
+});
+
+elBtnStartPractice.addEventListener("click", () => {
+  if (!elBtnStartPractice.disabled) startPractice();
+});
+
+elBtnStartExperiment.addEventListener("click", startExperiment);
+elBtnDownloadCsv.addEventListener("click", downloadCsv);
+elBtnRetryUpload.addEventListener("click", attemptAutoUpload);
+
+elBtnLeft.addEventListener("click", () => {
+  if (phase === "decision") handleResponse(KEY_MAP.left, false);
+});
+
+elBtnRight.addEventListener("click", () => {
+  if (phase === "decision") handleResponse(KEY_MAP.right, false);
+});
 
 window.addEventListener("keydown", (e) => {
-  // ESCAPE KEY: Immediately jump to results screen to export CSV
-  if (e.code === "Escape" || e.key === "Escape") {
+  const isArrow = e.key === "ArrowLeft" || e.key === "ArrowRight";
+
+  // During fixation or audio playback: explicitly ignore arrows (prevent scrolling & log early press)
+  if ((phase === "fixation" || phase === "playing") && isArrow) {
     e.preventDefault();
-    abortToResults();
+    earlyPressCount++;
     return;
   }
 
-  if (screens.intro.classList.contains("active") && (e.code === "Space" || e.code === "Enter")) {
-    if (document.activeElement === elParticipantId && e.code === "Space") {
-      return;
+  if (phase === "decision") {
+    if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      handleResponse(KEY_MAP.left, false);
+    } else if (e.key === "ArrowRight") {
+      e.preventDefault();
+      handleResponse(KEY_MAP.right, false);
     }
-    e.preventDefault();
-    goToPracticeInstructions();
     return;
   }
 
-  if (screens.practiceInstructions.classList.contains("active") && (e.code === "Space" || e.code === "Enter")) {
-    e.preventDefault();
-    startPractice();
+  if (screens.practiceInstructions.classList.contains("active") && e.code === "Space") {
+    if (document.activeElement !== elBtnVolumeTest && !elBtnStartPractice.disabled) {
+      e.preventDefault();
+      startPractice();
+    }
     return;
   }
 
   if (screens.intermission.classList.contains("active") && (e.code === "Space" || e.code === "Enter")) {
     e.preventDefault();
     startExperiment();
-    return;
-  }
-
-  // Handle anticipatory key buffering during post-audio buffer (50 ms)
-  if (isPostAudioBuffer) {
-    if (isLeftShiftKey(e)) {
-      e.preventDefault();
-      pendingBufferedResponse = "b";
-      return;
-    } else if (isRightShiftKey(e)) {
-      e.preventDefault();
-      pendingBufferedResponse = "e";
-      return;
-    }
-  }
-
-  // Handle active decision window response
-  if (isAcceptingResponse) {
-    if (isLeftShiftKey(e)) {
-      e.preventDefault();
-      handleResponse("b", false); // Ezker Shift = Bai
-    } else if (isRightShiftKey(e)) {
-      e.preventDefault();
-      handleResponse("e", false); // Eskuin Shift = Ez
-    }
   }
 });
 
-if (elBtnLeft) {
-  elBtnLeft.addEventListener("click", () => {
-    if (isAcceptingResponse) {
-      handleResponse("b", false);
-    }
-  });
-}
-
-if (elBtnRight) {
-  elBtnRight.addEventListener("click", () => {
-    if (isAcceptingResponse) {
-      handleResponse("e", false);
-    }
-  });
-}
-
-if (elBtnToIntroInstructions) {
-  elBtnToIntroInstructions.addEventListener("click", goToPracticeInstructions);
-}
-if (elBtnStartPractice) {
-  elBtnStartPractice.addEventListener("click", startPractice);
-}
-if (elBtnStartExperiment) {
-  elBtnStartExperiment.addEventListener("click", startExperiment);
-}
-if (elBtnRestart) {
-  elBtnRestart.addEventListener("click", () => {
-    audioPlayer.pause();
-    if (elParticipantId) elParticipantId.value = "";
-    setScreen("intro");
-  });
-}
-if (elBtnDownloadCsv) {
-  elBtnDownloadCsv.addEventListener("click", downloadCsv);
-}
-
-if (elParticipantId) {
-  elParticipantId.addEventListener("input", () => {
-    elParticipantId.value = elParticipantId.value.replace(/\D/g, "").slice(0, 2);
-  });
-}
+// Initialize on load
+buildTrialList();
+applyKeyMappingLabels();
