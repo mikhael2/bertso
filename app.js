@@ -117,6 +117,7 @@ const elBtnStartExperiment = document.getElementById("btnStartExperiment");
 const elUploadBanner = document.getElementById("uploadBanner");
 const elUploadStatusText = document.getElementById("uploadStatusText");
 const elBtnRetryUpload = document.getElementById("btnRetryUpload");
+const elManualExportCard = document.getElementById("manualExportCard");
 const elManualExportNote = document.getElementById("manualExportNote");
 const elManualSendStep = document.getElementById("manualSendStep");
 const elManualSendTitle = document.getElementById("manualSendTitle");
@@ -372,8 +373,17 @@ function runTrial(index) {
   }, FIXATION_MS);
 }
 
+function clearResponseButtonFocus() {
+  if (elBtnLeft) elBtnLeft.blur();
+  if (elBtnRight) elBtnRight.blur();
+  if (document.activeElement && typeof document.activeElement.blur === "function") {
+    document.activeElement.blur();
+  }
+}
+
 function startDecisionWindow() {
   if (phase !== "playing" && phase !== "fixation") return;
+  clearResponseButtonFocus();
   phase = "decision";
   setScreen("decision");
   trialStartTime = performance.now();
@@ -395,6 +405,7 @@ function startDecisionWindow() {
 function handleResponse(chosenChoice, timedOut = false) {
   if (phase !== "decision") return;
   clearTimeout(deadlineTimeoutId);
+  clearResponseButtonFocus();
   phase = "feedback";
 
   const rtMs = timedOut ? "" : Math.round(performance.now() - trialStartTime);
@@ -547,29 +558,33 @@ async function attemptAutoUpload() {
 
   if (!DATAPIPE_EXPERIMENT_ID && !GOOGLE_SCRIPT_URL) {
     elUploadBanner.style.display = "none";
+    elManualExportCard.style.display = "flex";
+    elManualSendStep.style.display = "flex";
     elManualExportNote.textContent = "Sakatu botoia zure emaitzen CSV fitxategia ordenagailuan gordetzeko:";
     elManualSendTitle.textContent = "Bidali fitxategia Mikhaeli";
     elManualSendNote.textContent = "Ondoren, bidali deskargatutako CSV fitxategia honako bide hauetako batez:";
     return;
   }
 
+  elManualExportCard.style.display = "none";
   elUploadBanner.style.display = "flex";
   elUploadBanner.className = "upload-banner";
-  elUploadStatusText.textContent = "Zure emaitzak automatikoki gordetzen ari gara...";
+  elUploadStatusText.textContent = "Zure erantzunak automatikoki gordetzen ari gara... Ez itxi leihoa.";
 
   try {
     await uploadData(latestCsvString, filename);
+    uploadCompleted = true;
     elUploadBanner.className = "upload-banner success";
     elUploadStatusText.textContent =
-      "Zure erantzunak automatikoki gorde dira! Ez duzu besterik egin behar.";
-    elManualExportNote.textContent =
-      "Datuak dagoeneko gorde dira, baina nahi baduzu babes-kopia bat deskarga dezakezu:";
-    elManualSendStep.style.display = "none";
+      "✓ Eskerrik asko! Zure erantzunak automatikoki gorde dira. Leiho hau itxi dezakezu.";
+    elManualExportCard.style.display = "none";
   } catch (err) {
     console.error("Auto upload failed:", err);
     elUploadBanner.className = "upload-banner warning";
     elUploadStatusText.textContent =
       "Ezin izan dira datuak automatikoki bidali. Deskargatu CSV fitxategia eta bidali beheko bideetako batez.";
+    elManualExportCard.style.display = "flex";
+    elManualSendStep.style.display = "flex";
     elManualExportNote.textContent =
       "Babes-kopia gisa (bidalketa automatikoak huts egin du), deskargatu zure emaitzen CSV fitxategia:";
     elManualSendTitle.textContent = "Bidali fitxategia Mikhaeli";
@@ -578,6 +593,39 @@ async function attemptAutoUpload() {
     elBtnRetryUpload.style.display = "inline-block";
   }
 }
+
+let uploadCompleted = false;
+let partialBeaconSent = false;
+
+window.addEventListener("pagehide", () => {
+  if (uploadCompleted || partialBeaconSent || phase === "done") return;
+  const mainCount = recordedData.filter((r) => !r.is_practice).length;
+  if (mainCount < 1) return;
+  const csvStr = buildCsvString();
+  const partialFilename = `bertso_${participantMeta.participant_id}_INCOMPLETE.csv`;
+
+  if (GOOGLE_SCRIPT_URL && navigator.sendBeacon) {
+    const body = JSON.stringify({
+      filename: partialFilename,
+      participant_id: participantMeta.participant_id,
+      csv: csvStr,
+    });
+    navigator.sendBeacon(GOOGLE_SCRIPT_URL, new Blob([body], { type: "text/plain;charset=utf-8" }));
+    partialBeaconSent = true;
+  } else if (DATAPIPE_EXPERIMENT_ID) {
+    fetch("https://pipe.jspsych.org/api/data/", {
+      method: "POST",
+      keepalive: true,
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        experimentID: DATAPIPE_EXPERIMENT_ID,
+        filename: partialFilename,
+        data: csvStr,
+      }),
+    }).catch(() => {});
+    partialBeaconSent = true;
+  }
+});
 
 function finishExperiment() {
   phase = "done";

@@ -391,9 +391,11 @@ body {
   pointer-events: none;
 }
 
-.btn-action:hover:not(:disabled) {
-  background: #383838;
-  border-color: #666666;
+@media (hover: hover) and (pointer: fine) {
+  .btn-action:hover:not(:disabled) {
+    background: #383838;
+    border-color: #666666;
+  }
 }
 
 .btn-action:disabled {
@@ -420,9 +422,11 @@ body {
   font-family: var(--font-system);
 }
 
-.btn-secondary:hover {
-  border-color: #777777;
-  background: #1d1d1d;
+@media (hover: hover) and (pointer: fine) {
+  .btn-secondary:hover {
+    border-color: #777777;
+    background: #1d1d1d;
+  }
 }
 
 /* LISTENING & FIXATION */
@@ -511,11 +515,29 @@ body {
   gap: 8px;
   color: var(--text-primary);
   font-family: var(--font-system);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  outline: none;
 }
 
-.stark-key-btn:hover {
-  border-color: #555555;
-  background: #1c1c1c;
+@media (hover: hover) and (pointer: fine) {
+  .stark-key-btn:hover {
+    border-color: #555555;
+    background: #1c1c1c;
+  }
+}
+
+.stark-key-btn:focus {
+  outline: none;
+  border-color: var(--surface-border);
+  background: #141414;
+}
+
+.stark-key-btn:focus-visible {
+  outline: 2px solid #888888;
+  outline-offset: 2px;
 }
 
 .stark-key-btn:active {
@@ -682,9 +704,11 @@ body {
   font-size: 1.08rem;
 }
 
-.btn-download-primary:hover {
-  background: #388e3c;
-  border-color: #4caf50;
+@media (hover: hover) and (pointer: fine) {
+  .btn-download-primary:hover {
+    background: #388e3c;
+    border-color: #4caf50;
+  }
 }
 
 .send-options-row {
