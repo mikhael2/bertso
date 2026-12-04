@@ -30,7 +30,7 @@ const SUMMARY_HEADERS = [
   "group",
   "age",
   "gender",
-  "dialect",
+  "province",
   "bertso_listen_1to7",
   "bertso_perform_1to7",
   "headphones",
@@ -175,6 +175,10 @@ function getOrCreateSummarySheet_(folder, forceRules) {
             const v = byName("bertso_listen_1to7");
             return v !== "" ? v : byName("bertsolaritza_1to7");
           }
+          if (h === "province") {
+            const p = byName("province");
+            return p !== "" ? p : byName("dialect");
+          }
           return byName(h);
         })
       );
@@ -273,7 +277,7 @@ function buildSummaryRow_(csvText, filename, fallbackPid) {
     get(first, "group"),
     get(first, "age"),
     get(first, "gender"),
-    get(first, "dialect"),
+    get(first, "province") || get(first, "dialect"),
     get(first, "bertsolaritza_listen_1to7") || get(first, "bertsolaritza_1to7"),
     get(first, "bertsolaritza_perform_1to7"),
     get(first, "headphones"),
