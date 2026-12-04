@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bertso Ikerketa</title>
-  <link rel="stylesheet" href="style.css?v=18">
+  <link rel="stylesheet" href="style.css?v=19">
 </head>
 <body>
   <div class="app-container">
@@ -22,13 +22,13 @@
       <section id="screenConsent" class="screen-section active">
         <h1 class="page-title">Bertso Ikerketa</h1>
         <p class="page-subtitle">
-          Ongi etorri. Ikerketa honek bat-bateko euskal ahozko poesiako (<em>bertsolaritzako</em>) errimen pertzepzioa aztertzen du.
+          Ongi etorri. Ikerketa honek bertsolaritzako errimen pertzepzioa aztertzen du.
         </p>
 
         <div class="consent-scroll">
-          <p><strong>Zeregina eta iraupena:</strong> 89 bertso-kupleta entzungo dituzu (eta aurretik 2 praktika-entsegu), bata bestearen atzetik, guztira <strong>15–18 minutu</strong> inguruan. Kupleta bakoitza entzun ondoren, lerro biek errima egiten duten ala ez erabaki beharko duzu ahalik eta azkarren (1,5 segundoko epean).</p>
-          <p><strong>Parte-hartze borondatezkoa eta arriskuak:</strong> Zure parte-hartzea guztiz borondatezkoa da, eta ez du arrisku esanguratsurik. Nahi duzun unean utz dezakezu esperimentua, inolako zigorrik gabe.</p>
-          <p><strong>Datuen babesa (DBEO / GDPR):</strong> Ez da zure ahotsik edo izen-abizenik grabatuko. Ausazko kode anonimo batekin gordeko dira zure erantzunak, erreakzio-denborak eta hizkuntza-datu orokorrak (adina, generoa, euskalkia eta bertsolaritza-ezagutza). Datu desidentifikatuak ikerketa-helburuetarako soilik gordeko dira biltegi seguruetan. Zalantzarik izanez gero: <strong>mikhaelhayes@icloud.com</strong> / +33 6 52 31 11 67 (Mikhael Hayes).</p>
+          <p><strong>Zeregina eta iraupena:</strong> 89 kopla entzungo dituzu (eta aurretik 2 praktika-entsegu), bata bestearen atzetik, guztira <strong>15–18 minutu</strong> inguruan. Kopla bakoitza entzun ondoren, lerro biek errima egiten duten ala ez erabaki beharko duzu ahalik eta azkarren (1,5 segundoko epean).</p>
+          <p><strong>Parte-hartze borondatezkoa:</strong> Zure parte-hartzea guztiz borondatezkoa da. Nahi duzun unean utz dezakezu esperimentua, inolako ondoriorik gabe.</p>
+          <p><strong>Datuen babesa (DBEO / GDPR):</strong> Ez da zure ahotsik edo izen-abizenik grabatuko. Ausazko kode anonimo batekin gordeko dira zure erantzunak, erreakzio-denborak eta hizkuntza-datu orokorrak (adina, generoa, jatorria eta bertsolaritza-ezagutza). Datu desidentifikatuak ikerketa-helburuetarako soilik gordeko dira biltegi seguruetan. Zalantzarik izanez gero: <strong>mikhaelhayes@icloud.com</strong> / +33 6 52 31 11 67 (Mikhael Hayes).</p>
         </div>
 
         <form id="consentForm" class="consent-form" novalidate>
@@ -85,16 +85,17 @@
             </div>
 
             <div class="config-row">
-              <label for="selectDialect">Jatorrizko euskalkia / eskualdea:</label>
-              <select id="selectDialect" required>
+              <label for="selectProvince">Nongoa zara?</label>
+              <select id="selectProvince" required>
                 <option value="">-- Aukeratu --</option>
-                <option value="Erdialdekoa / Gipuzkoarra">Erdialdekoa / Gipuzkoarra</option>
-                <option value="Mendebaldekoa / Bizkaitarra">Mendebaldekoa / Bizkaitarra</option>
-                <option value="Nafarra">Nafarra</option>
-                <option value="Lapurtera">Lapurtera</option>
-                <option value="Baxenafarrera">Baxenafarrera</option>
-                <option value="Zuberera">Zuberera</option>
-                <option value="Batua / Beste bat">Batua / Beste bat</option>
+                <option value="Arabakoa">Arabakoa</option>
+                <option value="Bizkaikoa">Bizkaikoa</option>
+                <option value="Gipuzkoakoa">Gipuzkoakoa</option>
+                <option value="Nafarroakoa">Nafarroakoa</option>
+                <option value="Lapurdikoa">Lapurdikoa</option>
+                <option value="Nafarroa Beherekoa">Nafarroa Beherekoa</option>
+                <option value="Zuberoakoa">Zuberoakoa</option>
+                <option value="Beste nonbaitekoa">Beste nonbaitekoa</option>
               </select>
             </div>
 
@@ -172,7 +173,7 @@
 
         <div class="instruction-box">
           <ul>
-            <li>Entsegu bakoitzean gurutze bat (<code>+</code>) agertuko da 500 ms-z, eta ondoren <strong>bi lerroko bertso-kupleta bat</strong> entzungo duzu (~9–11 s).</li>
+            <li>Entsegu bakoitzean gurutze bat (<code>+</code>) agertuko da 500 ms-z, eta ondoren <strong>bi lerroko kopla bat</strong> entzungo duzu (~9–11 s).</li>
             <li>Audioa erreproduzitzen ari den bitartean gezi-teklak desgaituta egongo dira. Audioa amaitu bezain laster agertuko da galdera: <strong><em>Errimatzen du?</em></strong></li>
             <li>Erantzun azkar teklatuko <strong>ezkerreko edo eskuineko geziekin</strong> (edo pantailako botoiekin):</li>
           </ul>
@@ -181,7 +182,8 @@
             <span id="instRightKey"><strong>[→ Eskuin gezia]</strong> = Ez (Ez du errimarik)</span>
           </div>
           <ul style="margin-top: 12px;">
-            <li><strong>Kontuz:</strong> <strong>1500 ms (1,5 s)</strong> dituzu erantzuteko. Denbora pasatzen bada, <em>Beranduegi!</em> mezua agertuko da eta hurrengo kupletara pasatuko gara.</li>
+            <li><strong>Kontuz:</strong> <strong>1500 ms (1,5 s)</strong> dituzu erantzuteko. Denbora pasatzen bada, <em>Beranduegi!</em> mezua agertuko da eta hurrengo koplara pasatuko gara.</li>
+            <li>Atsedenaldi bat behar baduzu, sakatu <strong>[P]</strong> tekla (edo beheko <em>Pausa</em> botoia) edozein unetan; uneko koplaren erantzuna eman ondoren pausatuko da.</li>
             <li>Lehenik <strong>2 praktika-entsegu</strong> egingo dituzu feedbackarekin; gero 89 entsegu nagusiak jarraian.</li>
           </ul>
         </div>
@@ -238,8 +240,8 @@
       <section id="screenIntermission" class="screen-section">
         <h2 class="page-title" id="intermissionTitle">Praktika Amaitu Da</h2>
         <p class="page-subtitle" id="intermissionSubtitle">
-          Orain esperimentu nagusia hasiko da (<strong>89 bertso-kupleta</strong>, ~15–18 minutu jarraian).<br>
-          Hemendik aurrera ez da erantzun zuzenik erakutsiko (bakarrik <em>Beranduegi!</em> abisua 1,5 s gaindituz gero).
+          Orain esperimentu nagusia hasiko da (<strong>89 kopla</strong>, ~15–18 minutu).<br>
+          Hemendik aurrera ez da erantzun zuzenik erakutsiko (bakarrik <em>Beranduegi!</em> abisua 1,5 s gaindituz gero). Atsedena behar baduzu, sakatu <strong>[P]</strong>.
         </p>
 
         <div class="reminder-box">
@@ -254,6 +256,23 @@
           <button type="button" id="btnStartExperiment" class="btn-action">
             <span id="startExpLabel">HASI ESPERIMENTUA</span>
             <span class="key-hint">[Zuriunea]</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- SCREEN 8B: Paused Screen -->
+      <section id="screenPaused" class="screen-section">
+        <h2 class="page-title" id="pausedTitle">Esperimentua pausatuta</h2>
+        <p class="page-subtitle" id="pauseProgress">
+          Atsedenaldia hartzen ari zara.
+        </p>
+        <p class="page-subtitle" style="margin-top: -10px;">
+          Prest zaudenean, sakatu beheko botoia (edo <strong>[P]</strong> / <strong>[Zuriunea]</strong>) hurrengo koplarekin jarraitzeko.
+        </p>
+        <div class="action-area">
+          <button type="button" id="btnResumeExperiment" class="btn-action">
+            <span>JARRAITU</span>
+            <span class="key-hint">[P / Zuriunea]</span>
           </button>
         </div>
       </section>
@@ -305,9 +324,13 @@
       </section>
 
     </main>
+
+    <div class="pause-bar" id="pauseBar">
+      <button type="button" id="btnPauseToggle" class="btn-pause" tabindex="-1">⏸ Pausa [P]</button>
+    </div>
   </div>
 
-  <script src="stimuli.js?v=12"></script>
-  <script src="app.js?v=18"></script>
+  <script src="stimuli.js?v=19"></script>
+  <script src="app.js?v=19"></script>
 </body>
 </html>

@@ -3,18 +3,18 @@ window.PRACTICE_TRIALS = [
   {
     "couplet_id": "PRAC_01_PERF",
     "series_id": 0,
-    "depth": "D2",
+    "depth": "D4",
     "rhyme_type": "Perfect",
     "errima_eu": "oso",
     "fono": "practice",
     "is_catch": false,
     "expected_response": "bai",
-    "puntua1": "dakarrena",
-    "puntua2": "aurrena",
-    "duration_s": 15.115,
-    "source_take": "bai_demo.mp3",
+    "puntua1": "hasita",
+    "puntua2": "iritsita",
+    "duration_s": 9.175,
+    "source_take": "bai_praktika.mp3",
     "is_practice": true,
-    "audio_file": "stimuli/practice/bai_demo.mp3?v=12"
+    "audio_file": "stimuli/practice/bai_praktika.mp3?v=19"
   },
   {
     "couplet_id": "PRAC_02_CATCH",
@@ -25,12 +25,12 @@ window.PRACTICE_TRIALS = [
     "fono": "practice",
     "is_catch": true,
     "expected_response": "ez",
-    "puntua1": "zabiltza",
-    "puntua2": "ohartuz",
-    "duration_s": 7.335,
-    "source_take": "ez_demo.mp3",
+    "puntua1": "tabu",
+    "puntua2": "ongi",
+    "duration_s": 8.545,
+    "source_take": "ez_praktika.mp3",
     "is_practice": true,
-    "audio_file": "stimuli/practice/ez_demo.mp3?v=12"
+    "audio_file": "stimuli/practice/ez_praktika.mp3?v=19"
   }
 ];
 
@@ -48,7 +48,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Haurtzaroak baditu hamaika etapa",
     "response_asr": "Eta nire abintzat ez da arruntaba",
     "source_take": "01aho4_take1.wav",
-    "audio_file": "stimuli/couplets/01aho4.mp3?v=12"
+    "audio_file": "stimuli/couplets/01aho4.mp3?v=19"
   },
   {
     "couplet_id": "01gab4",
@@ -63,7 +63,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Haurtzaroak baditu hamaika etapa",
     "response_asr": "Eta ezin ditu denak ondo bete.",
     "source_take": "01gab4_take2.wav",
-    "audio_file": "stimuli/couplets/01gab4.mp3?v=12"
+    "audio_file": "stimuli/couplets/01gab4.mp3?v=19"
   },
   {
     "couplet_id": "01lek4",
@@ -78,7 +78,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Haurtzaroak baditu hamaika etapa",
     "response_asr": "Eta igarutzen da ederki kostata",
     "source_take": "01lek4_take1.wav",
-    "audio_file": "stimuli/couplets/01lek4.mp3?v=12"
+    "audio_file": "stimuli/couplets/01lek4.mp3?v=19"
   },
   {
     "couplet_id": "01mod4",
@@ -93,7 +93,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Haurtzaroak baditu hamaika etapa",
     "response_asr": "Eta denborarekin lortzen da estafa",
     "source_take": "01mod4_take1.wav",
-    "audio_file": "stimuli/couplets/01mod4.mp3?v=12"
+    "audio_file": "stimuli/couplets/01mod4.mp3?v=19"
   },
   {
     "couplet_id": "02aho4",
@@ -108,7 +108,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Itsasontziak doaz laguntzaz beteta",
     "response_asr": "Ez batzu entzat gutxile hor sortu dezente da.",
     "source_take": "02aho4_take1.wav",
-    "audio_file": "stimuli/couplets/02aho4.mp3?v=12"
+    "audio_file": "stimuli/couplets/02aho4.mp3?v=19"
   },
   {
     "couplet_id": "02gab4",
@@ -123,7 +123,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Itsasontziak doaz laguntzaz beteta",
     "response_asr": "Premiaan dagoena beti eskedabi",
     "source_take": "02gab4_take2.wav",
-    "audio_file": "stimuli/couplets/02gab4.mp3?v=12"
+    "audio_file": "stimuli/couplets/02gab4.mp3?v=19"
   },
   {
     "couplet_id": "02lek4",
@@ -138,7 +138,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Itsasontziak doaz laguntzaz beteta",
     "response_asr": "Behar duen haren satona da tarteka",
     "source_take": "02lek4_take2.wav",
-    "audio_file": "stimuli/couplets/02lek4.mp3?v=12"
+    "audio_file": "stimuli/couplets/02lek4.mp3?v=19"
   },
   {
     "couplet_id": "02mod4",
@@ -153,7 +153,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Itsasontziak doaz laguntzaz beteta",
     "response_asr": "Eta denen buruan doa alkatesa.",
     "source_take": "02mod4_take1.wav",
-    "audio_file": "stimuli/couplets/02mod4.mp3?v=12"
+    "audio_file": "stimuli/couplets/02mod4.mp3?v=19"
   },
   {
     "couplet_id": "02oso4",
@@ -168,7 +168,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Itsasontziak doaz laguntzaz beteta",
     "response_asr": "Zaidauda iaiek denago nartzen dute eta",
     "source_take": "02oso4_take2.wav",
-    "audio_file": "stimuli/couplets/02oso4.mp3?v=12"
+    "audio_file": "stimuli/couplets/02oso4.mp3?v=19"
   },
   {
     "couplet_id": "03aho4",
@@ -183,7 +183,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Lotsa ere eduki behar da tarteka",
     "response_asr": "Batzuek lotsa gabe handira estratega",
     "source_take": "03aho4_take2.wav",
-    "audio_file": "stimuli/couplets/03aho4.mp3?v=12"
+    "audio_file": "stimuli/couplets/03aho4.mp3?v=19"
   },
   {
     "couplet_id": "03gab4",
@@ -198,7 +198,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Lotsa ere eduki behar da tarteka",
     "response_asr": "Lotsatu izan naiz ni bagina bat aldiz",
     "source_take": "03gab4_take1.wav",
-    "audio_file": "stimuli/couplets/03gab4.mp3?v=12"
+    "audio_file": "stimuli/couplets/03gab4.mp3?v=19"
   },
   {
     "couplet_id": "03lek4",
@@ -213,7 +213,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Lotsa ere eduki behar da tarteka",
     "response_asr": "Andaude nagaskorik ez da dukateta",
     "source_take": "03lek4_take1.wav",
-    "audio_file": "stimuli/couplets/03lek4.mp3?v=12"
+    "audio_file": "stimuli/couplets/03lek4.mp3?v=19"
   },
   {
     "couplet_id": "03mod4",
@@ -228,7 +228,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Lotsa ere eduki behar da tarteka",
     "response_asr": "Babaruna ezbada eskatu lenteja",
     "source_take": "03mod4_take1.wav",
-    "audio_file": "stimuli/couplets/03mod4.mp3?v=12"
+    "audio_file": "stimuli/couplets/03mod4.mp3?v=19"
   },
   {
     "couplet_id": "03oso4",
@@ -243,7 +243,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Lotsa ere eduki behar da tarteka",
     "response_asr": "Eta lotsak entzeko onda diskoteka",
     "source_take": "03oso4_take1.wav",
-    "audio_file": "stimuli/couplets/03oso4.mp3?v=12"
+    "audio_file": "stimuli/couplets/03oso4.mp3?v=19"
   },
   {
     "couplet_id": "04aho4",
@@ -258,7 +258,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Multinazional edo kooperatiba",
     "response_asr": "Eta denen buruan zer nolako tipa?",
     "source_take": "04aho4_take1.wav",
-    "audio_file": "stimuli/couplets/04aho4.mp3?v=12"
+    "audio_file": "stimuli/couplets/04aho4.mp3?v=19"
   },
   {
     "couplet_id": "04gab4",
@@ -273,7 +273,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Multinazional edo kooperatiba",
     "response_asr": "Polako ikuskizunagesta errezegi.",
     "source_take": "04gab4_take1.wav",
-    "audio_file": "stimuli/couplets/04gab4.mp3?v=12"
+    "audio_file": "stimuli/couplets/04gab4.mp3?v=19"
   },
   {
     "couplet_id": "04lek4",
@@ -288,7 +288,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Multinazional edo kooperatiba",
     "response_asr": "Zerbait behar da nean beti hurrutida",
     "source_take": "04lek4_take1.wav",
-    "audio_file": "stimuli/couplets/04lek4.mp3?v=12"
+    "audio_file": "stimuli/couplets/04lek4.mp3?v=19"
   },
   {
     "couplet_id": "04mod4",
@@ -303,7 +303,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Multinazional edo kooperatiba",
     "response_asr": "Askotan izaten dira ezinan biktima",
     "source_take": "04mod4_take1.wav",
-    "audio_file": "stimuli/couplets/04mod4.mp3?v=12"
+    "audio_file": "stimuli/couplets/04mod4.mp3?v=19"
   },
   {
     "couplet_id": "04oso4",
@@ -318,7 +318,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Multinazional edo kooperatiba",
     "response_asr": "Beti ezberdina da horren perspektiba",
     "source_take": "04oso4_take1.wav",
-    "audio_file": "stimuli/couplets/04oso4.mp3?v=12"
+    "audio_file": "stimuli/couplets/04oso4.mp3?v=19"
   },
   {
     "couplet_id": "05aho4",
@@ -333,7 +333,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Herriak behar ditu hamaika bultzada",
     "response_asr": "Horien denen helburu beti hitza da ta.",
     "source_take": "05aho4_take2.wav",
-    "audio_file": "stimuli/couplets/05aho4.mp3?v=12"
+    "audio_file": "stimuli/couplets/05aho4.mp3?v=19"
   },
   {
     "couplet_id": "05gab4",
@@ -348,7 +348,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Herriak behar ditu hamaika bultzada",
     "response_asr": "Eta hori izatea betire komenin.",
     "source_take": "05gab4_take1.wav",
-    "audio_file": "stimuli/couplets/05gab4.mp3?v=12"
+    "audio_file": "stimuli/couplets/05gab4.mp3?v=19"
   },
   {
     "couplet_id": "05lek4",
@@ -363,7 +363,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Herriak behar ditu hamaika bultzada",
     "response_asr": "Eta horren lekuko daukagu altzaga",
     "source_take": "05lek4_take1.wav",
-    "audio_file": "stimuli/couplets/05lek4.mp3?v=12"
+    "audio_file": "stimuli/couplets/05lek4.mp3?v=19"
   },
   {
     "couplet_id": "05mod4",
@@ -378,7 +378,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Herriak behar ditu hamaika bultzada",
     "response_asr": "Bestela etortzen da betiko itzala.",
     "source_take": "05mod4_take1.wav",
-    "audio_file": "stimuli/couplets/05mod4.mp3?v=12"
+    "audio_file": "stimuli/couplets/05mod4.mp3?v=19"
   },
   {
     "couplet_id": "05oso4",
@@ -393,7 +393,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Herriak behar ditu hamaika bultzada",
     "response_asr": "Eta bultzara onena beti izkuntza da",
     "source_take": "05oso4_take1.wav",
-    "audio_file": "stimuli/couplets/05oso4.mp3?v=12"
+    "audio_file": "stimuli/couplets/05oso4.mp3?v=19"
   },
   {
     "couplet_id": "06aho4",
@@ -408,7 +408,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Denetik dugu baina ezin deusik laga",
     "response_asr": "Guazen lana egitera gelaka gelaka",
     "source_take": "06aho4_take1.wav",
-    "audio_file": "stimuli/couplets/06aho4.mp3?v=12"
+    "audio_file": "stimuli/couplets/06aho4.mp3?v=19"
   },
   {
     "couplet_id": "06gab4",
@@ -423,7 +423,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Denetik dugu baina ezin deusik laga",
     "response_asr": "beste lagure hametxabadoa iesin.",
     "source_take": "06gab4_take1.wav",
-    "audio_file": "stimuli/couplets/06gab4.mp3?v=12"
+    "audio_file": "stimuli/couplets/06gab4.mp3?v=19"
   },
   {
     "couplet_id": "06lek4",
@@ -438,7 +438,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Denetik dugu baina ezin deusik laga",
     "response_asr": "Eta horren lekuko etxeko alaba",
     "source_take": "06lek4_take1.wav",
-    "audio_file": "stimuli/couplets/06lek4.mp3?v=12"
+    "audio_file": "stimuli/couplets/06lek4.mp3?v=19"
   },
   {
     "couplet_id": "06mod4",
@@ -453,7 +453,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Denetik dugu baina ezin deusik laga",
     "response_asr": "Igaro behar degu ezinaren langa",
     "source_take": "06mod4_take1.wav",
-    "audio_file": "stimuli/couplets/06mod4.mp3?v=12"
+    "audio_file": "stimuli/couplets/06mod4.mp3?v=19"
   },
   {
     "couplet_id": "06oso4",
@@ -468,7 +468,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Denetik dugu baina ezin deusik laga",
     "response_asr": "Bestela etorriko da ezinaren plaga",
     "source_take": "06oso4_take1.wav",
-    "audio_file": "stimuli/couplets/06oso4.mp3?v=12"
+    "audio_file": "stimuli/couplets/06oso4.mp3?v=19"
   },
   {
     "couplet_id": "07aho3",
@@ -483,7 +483,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Lehen lagun zituen puru eta kopa",
     "response_asr": "Horain hurutxarekin eginaia proba",
     "source_take": "07aho3_take1.wav",
-    "audio_file": "stimuli/couplets/07aho3.mp3?v=12"
+    "audio_file": "stimuli/couplets/07aho3.mp3?v=19"
   },
   {
     "couplet_id": "07gab3",
@@ -498,7 +498,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Lehen lagun zituen puru eta kopa",
     "response_asr": "Orain egoten zaio urruti batean",
     "source_take": "07gab3_take1.wav",
-    "audio_file": "stimuli/couplets/07gab3.mp3?v=12"
+    "audio_file": "stimuli/couplets/07gab3.mp3?v=19"
   },
   {
     "couplet_id": "07lek3",
@@ -513,7 +513,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Lehen lagun zituen puru eta kopa",
     "response_asr": "Unerik honenak dago igarota.",
     "source_take": "07lek3_take1.wav",
-    "audio_file": "stimuli/couplets/07lek3.mp3?v=12"
+    "audio_file": "stimuli/couplets/07lek3.mp3?v=19"
   },
   {
     "couplet_id": "07mod3",
@@ -528,7 +528,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Lehen lagun zituen puru eta kopa",
     "response_asr": "Orain beti berdura eta alkatxofa.",
     "source_take": "07mod3_take1.wav",
-    "audio_file": "stimuli/couplets/07mod3.mp3?v=12"
+    "audio_file": "stimuli/couplets/07mod3.mp3?v=19"
   },
   {
     "couplet_id": "07oso3",
@@ -543,7 +543,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Lehen lagun zituen puru eta kopa",
     "response_asr": "Orain ura hutsarekin egiten dut opa.",
     "source_take": "07oso3_take1.wav",
-    "audio_file": "stimuli/couplets/07oso3.mp3?v=12"
+    "audio_file": "stimuli/couplets/07oso3.mp3?v=19"
   },
   {
     "couplet_id": "08aho3",
@@ -558,7 +558,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Bizilekua beti ezin aukeratu",
     "response_asr": "Horiek egiten bakoitzak hor nahiko lan adu",
     "source_take": "08aho3_take1.wav",
-    "audio_file": "stimuli/couplets/08aho3.mp3?v=12"
+    "audio_file": "stimuli/couplets/08aho3.mp3?v=19"
   },
   {
     "couplet_id": "08gab3",
@@ -573,7 +573,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Bizilekua beti ezin aukeratu",
     "response_asr": "Naidegun toki hortan ez dago erreza.",
     "source_take": "08gab3_take1.wav",
-    "audio_file": "stimuli/couplets/08gab3.mp3?v=12"
+    "audio_file": "stimuli/couplets/08gab3.mp3?v=19"
   },
   {
     "couplet_id": "08lek3",
@@ -588,7 +588,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Bizilekua beti ezin aukeratu",
     "response_asr": "Bestauka gulako diruz beharra inazaku",
     "source_take": "08lek3_take1.wav",
-    "audio_file": "stimuli/couplets/08lek3.mp3?v=12"
+    "audio_file": "stimuli/couplets/08lek3.mp3?v=19"
   },
   {
     "couplet_id": "08mod3",
@@ -603,7 +603,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Bizilekua beti ezin aukeratu",
     "response_asr": "Hamesak bai dira dehorkora pilatxo.",
     "source_take": "08mod3_take1.wav",
-    "audio_file": "stimuli/couplets/08mod3.mp3?v=12"
+    "audio_file": "stimuli/couplets/08mod3.mp3?v=19"
   },
   {
     "couplet_id": "08oso3",
@@ -618,7 +618,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Bizilekua beti ezin aukeratu",
     "response_asr": "Naizta aukera egiten guztiok saiatu",
     "source_take": "08oso3_take1.wav",
-    "audio_file": "stimuli/couplets/08oso3.mp3?v=12"
+    "audio_file": "stimuli/couplets/08oso3.mp3?v=19"
   },
   {
     "couplet_id": "09aho3",
@@ -633,7 +633,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Planeta zaindu behar bakarra delako",
     "response_asr": "Eta ongi zaidzea guztiok nahiago.",
     "source_take": "09aho3_take1.wav",
-    "audio_file": "stimuli/couplets/09aho3.mp3?v=12"
+    "audio_file": "stimuli/couplets/09aho3.mp3?v=19"
   },
   {
     "couplet_id": "09gab3",
@@ -648,7 +648,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Planeta zaindu behar bakarra delako",
     "response_asr": "Hemen bizi gara ta gureak egin du.",
     "source_take": "09gab3_take1.wav",
-    "audio_file": "stimuli/couplets/09gab3.mp3?v=12"
+    "audio_file": "stimuli/couplets/09gab3.mp3?v=19"
   },
   {
     "couplet_id": "09lek3",
@@ -663,7 +663,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Planeta zaindu behar bakarra delako",
     "response_asr": "Eta gainera bertan bizigera bapo",
     "source_take": "09lek3_take1.wav",
-    "audio_file": "stimuli/couplets/09lek3.mp3?v=12"
+    "audio_file": "stimuli/couplets/09lek3.mp3?v=19"
   },
   {
     "couplet_id": "09mod3",
@@ -678,7 +678,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Planeta zaindu behar bakarra delako",
     "response_asr": "Nahiz eta kontra dauden hamaika gizajo.",
     "source_take": "09mod3_take1.wav",
-    "audio_file": "stimuli/couplets/09mod3.mp3?v=12"
+    "audio_file": "stimuli/couplets/09mod3.mp3?v=19"
   },
   {
     "couplet_id": "09oso3",
@@ -693,7 +693,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Planeta zaindu behar bakarra delako",
     "response_asr": "Eta izan gaitezen guztiok bertako.",
     "source_take": "09oso3_take1.wav",
-    "audio_file": "stimuli/couplets/09oso3.mp3?v=12"
+    "audio_file": "stimuli/couplets/09oso3.mp3?v=19"
   },
   {
     "couplet_id": "10aho3",
@@ -708,7 +708,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Gaurkoan bihurtu da bertsoaren kabi",
     "response_asr": "Eta ikusi ditugu hainbat esku zapi",
     "source_take": "10aho3_take1.wav",
-    "audio_file": "stimuli/couplets/10aho3.mp3?v=12"
+    "audio_file": "stimuli/couplets/10aho3.mp3?v=19"
   },
   {
     "couplet_id": "10gab3",
@@ -723,7 +723,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Gaurkoan bihurtu da bertsoaren kabi",
     "response_asr": "Eta kabionek beti egiten dumesede.",
     "source_take": "10gab3_take1.wav",
-    "audio_file": "stimuli/couplets/10gab3.mp3?v=12"
+    "audio_file": "stimuli/couplets/10gab3.mp3?v=19"
   },
   {
     "couplet_id": "10lek3",
@@ -738,7 +738,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Gaurkoan bihurtu da bertsoaren kabi",
     "response_asr": "Eta hau euskararen begizko izadi.",
     "source_take": "10lek3_take1.wav",
-    "audio_file": "stimuli/couplets/10lek3.mp3?v=12"
+    "audio_file": "stimuli/couplets/10lek3.mp3?v=19"
   },
   {
     "couplet_id": "10mod3",
@@ -753,7 +753,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Gaurkoan bihurtu da bertsoaren kabi",
     "response_asr": "Bertsoa bete zendute ezurreta mamin",
     "source_take": "10mod3_take1.wav",
-    "audio_file": "stimuli/couplets/10mod3.mp3?v=12"
+    "audio_file": "stimuli/couplets/10mod3.mp3?v=19"
   },
   {
     "couplet_id": "10oso3",
@@ -768,7 +768,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Gaurkoan bihurtu da bertsoaren kabi",
     "response_asr": "Holakoak behar dira hamar eta hamabi.",
     "source_take": "10oso3_take1.wav",
-    "audio_file": "stimuli/couplets/10oso3.mp3?v=12"
+    "audio_file": "stimuli/couplets/10oso3.mp3?v=19"
   },
   {
     "couplet_id": "11aho3",
@@ -783,7 +783,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Zu bihurtu zintezke biharko portada",
     "response_asr": "Hori jakini jantziko nuen gorbata",
     "source_take": "11aho3_take1.wav",
-    "audio_file": "stimuli/couplets/11aho3.mp3?v=12"
+    "audio_file": "stimuli/couplets/11aho3.mp3?v=19"
   },
   {
     "couplet_id": "11gab3",
@@ -798,7 +798,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Zu bihurtu zintezke biharko portada",
     "response_asr": "Eta neri begira horren beste begin?",
     "source_take": "11gab3_take1.wav",
-    "audio_file": "stimuli/couplets/11gab3.mp3?v=12"
+    "audio_file": "stimuli/couplets/11gab3.mp3?v=19"
   },
   {
     "couplet_id": "11lek3",
@@ -813,7 +813,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Zu bihurtu zintezke biharko portada",
     "response_asr": "Aukera hori pasatzen ez ditzake laga",
     "source_take": "11lek3_take1.wav",
-    "audio_file": "stimuli/couplets/11lek3.mp3?v=12"
+    "audio_file": "stimuli/couplets/11lek3.mp3?v=19"
   },
   {
     "couplet_id": "11mod3",
@@ -828,7 +828,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Zu bihurtu zintezke biharko portada",
     "response_asr": "Alde batera ezal da gauza naturala.",
     "source_take": "11mod3_take1.wav",
-    "audio_file": "stimuli/couplets/11mod3.mp3?v=12"
+    "audio_file": "stimuli/couplets/11mod3.mp3?v=19"
   },
   {
     "couplet_id": "11oso3",
@@ -843,7 +843,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Zu bihurtu zintezke biharko portada",
     "response_asr": "Eta denan eretzako beren begirada",
     "source_take": "11oso3_take1.wav",
-    "audio_file": "stimuli/couplets/11oso3.mp3?v=12"
+    "audio_file": "stimuli/couplets/11oso3.mp3?v=19"
   },
   {
     "couplet_id": "12aho3",
@@ -858,7 +858,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Ez al dugu sarritan arropa gehiegi?",
     "response_asr": "Berazeran ziditzagun lehioak ireki?",
     "source_take": "12aho3_take1.wav",
-    "audio_file": "stimuli/couplets/12aho3.mp3?v=12"
+    "audio_file": "stimuli/couplets/12aho3.mp3?v=19"
   },
   {
     "couplet_id": "12gab3",
@@ -873,7 +873,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Ez al dugu sarritan arropa gehiegi?",
     "response_asr": "Ezkera ibiliko gu otzak dardaraz",
     "source_take": "12gab3_take2.wav",
-    "audio_file": "stimuli/couplets/12gab3.mp3?v=12"
+    "audio_file": "stimuli/couplets/12gab3.mp3?v=19"
   },
   {
     "couplet_id": "12lek3",
@@ -888,7 +888,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Ez al dugu sarritan arropa gehiegi?",
     "response_asr": "Jertze bat erantzita baditut beste bi.",
     "source_take": "12lek3_take1.wav",
-    "audio_file": "stimuli/couplets/12lek3.mp3?v=12"
+    "audio_file": "stimuli/couplets/12lek3.mp3?v=19"
   },
   {
     "couplet_id": "12mod3",
@@ -903,7 +903,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Ez al dugu sarritan arropa gehiegi?",
     "response_asr": "Bakoitzak behar dugu hainbeste energien.",
     "source_take": "12mod3_take1.wav",
-    "audio_file": "stimuli/couplets/12mod3.mp3?v=12"
+    "audio_file": "stimuli/couplets/12mod3.mp3?v=19"
   },
   {
     "couplet_id": "12oso3",
@@ -918,7 +918,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Ez al dugu sarritan arropa gehiegi?",
     "response_asr": "Eta eraztea ere zile dia begi?",
     "source_take": "12oso3_take1.wav",
-    "audio_file": "stimuli/couplets/12oso3.mp3?v=12"
+    "audio_file": "stimuli/couplets/12oso3.mp3?v=19"
   },
   {
     "couplet_id": "13aho2",
@@ -933,7 +933,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Atera iezadazu zazpigarren kopa",
     "response_asr": "Eta horri aurretik anornere alaba.",
     "source_take": "13aho2_take1.wav",
-    "audio_file": "stimuli/couplets/13aho2.mp3?v=12"
+    "audio_file": "stimuli/couplets/13aho2.mp3?v=19"
   },
   {
     "couplet_id": "13gab2",
@@ -948,7 +948,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Atera iezadazu zazpigarren kopa",
     "response_asr": "Etxera joan berdet moskorrikan gabe",
     "source_take": "13gab2_take1.wav",
-    "audio_file": "stimuli/couplets/13gab2.mp3?v=12"
+    "audio_file": "stimuli/couplets/13gab2.mp3?v=19"
   },
   {
     "couplet_id": "13lek2",
@@ -963,7 +963,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Atera iezadazu zazpigarren kopa",
     "response_asr": "Gorpuz aldia daukatora entxe aparta",
     "source_take": "13lek2_take1.wav",
-    "audio_file": "stimuli/couplets/13lek2.mp3?v=12"
+    "audio_file": "stimuli/couplets/13lek2.mp3?v=19"
   },
   {
     "couplet_id": "13mod2",
@@ -978,7 +978,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Atera iezadazu zazpigarren kopa",
     "response_asr": "Zaizpigarren abetida aperitifa",
     "source_take": "13mod2_take1.wav",
-    "audio_file": "stimuli/couplets/13mod2.mp3?v=12"
+    "audio_file": "stimuli/couplets/13mod2.mp3?v=19"
   },
   {
     "couplet_id": "13oso2",
@@ -993,7 +993,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Atera iezadazu zazpigarren kopa",
     "response_asr": "Berea lapistuko deut ondotik kanpipa",
     "source_take": "13oso2_take1.wav",
-    "audio_file": "stimuli/couplets/13oso2.mp3?v=12"
+    "audio_file": "stimuli/couplets/13oso2.mp3?v=19"
   },
   {
     "couplet_id": "14aho2",
@@ -1008,7 +1008,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Nekagarria bezain gozagarri ote?",
     "response_asr": "Denok dauzka gulako hainbat eskubide",
     "source_take": "14aho2_take1.wav",
-    "audio_file": "stimuli/couplets/14aho2.mp3?v=12"
+    "audio_file": "stimuli/couplets/14aho2.mp3?v=19"
   },
   {
     "couplet_id": "14gab2",
@@ -1023,7 +1023,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Nekagarria bezain gozagarri ote?",
     "response_asr": "Beti ibiltzen gara oglese okerren",
     "source_take": "14gab2_take1.wav",
-    "audio_file": "stimuli/couplets/14gab2.mp3?v=12"
+    "audio_file": "stimuli/couplets/14gab2.mp3?v=19"
   },
   {
     "couplet_id": "14lek2",
@@ -1038,7 +1038,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Nekagarria bezain gozagarri ote?",
     "response_asr": "Obe hori egia baldin balitzake",
     "source_take": "14lek2_take2.wav",
-    "audio_file": "stimuli/couplets/14lek2.mp3?v=12"
+    "audio_file": "stimuli/couplets/14lek2.mp3?v=19"
   },
   {
     "couplet_id": "14mod2",
@@ -1053,7 +1053,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Nekagarria bezain gozagarri ote?",
     "response_asr": "Argatide izen diote erritaren printze.",
     "source_take": "14mod2_take1.wav",
-    "audio_file": "stimuli/couplets/14mod2.mp3?v=12"
+    "audio_file": "stimuli/couplets/14mod2.mp3?v=19"
   },
   {
     "couplet_id": "14oso2",
@@ -1068,7 +1068,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Nekagarria bezain gozagarri ote?",
     "response_asr": "Horrela ez izatea guztiontzat kalte?",
     "source_take": "14oso2_take1.wav",
-    "audio_file": "stimuli/couplets/14oso2.mp3?v=12"
+    "audio_file": "stimuli/couplets/14oso2.mp3?v=19"
   },
   {
     "couplet_id": "15aho2",
@@ -1083,7 +1083,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Lotsa ere eduki behar da tarteka",
     "response_asr": "Urtea amaitzea askoren helmuga",
     "source_take": "15aho2_take1.wav",
-    "audio_file": "stimuli/couplets/15aho2.mp3?v=12"
+    "audio_file": "stimuli/couplets/15aho2.mp3?v=19"
   },
   {
     "couplet_id": "15gab2",
@@ -1098,7 +1098,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Lotsa ere eduki behar da tarteka",
     "response_asr": "Eta umeak da biltzopari eskean.",
     "source_take": "15gab2_take1.wav",
-    "audio_file": "stimuli/couplets/15gab2.mp3?v=12"
+    "audio_file": "stimuli/couplets/15gab2.mp3?v=19"
   },
   {
     "couplet_id": "15lek2",
@@ -1113,7 +1113,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Lotsa ere eduki behar da tarteka",
     "response_asr": "Gero ondoren ea niltzen da aldapa.",
     "source_take": "15lek2_take1.wav",
-    "audio_file": "stimuli/couplets/15lek2.mp3?v=12"
+    "audio_file": "stimuli/couplets/15lek2.mp3?v=19"
   },
   {
     "couplet_id": "15mod2",
@@ -1128,7 +1128,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Lotsa ere eduki behar da tarteka",
     "response_asr": "Eta jeneroz beteta prestago bandeja",
     "source_take": "15mod2_take1.wav",
-    "audio_file": "stimuli/couplets/15mod2.mp3?v=12"
+    "audio_file": "stimuli/couplets/15mod2.mp3?v=19"
   },
   {
     "couplet_id": "15oso2",
@@ -1143,7 +1143,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Lotsa ere eduki behar da tarteka",
     "response_asr": "Eta jendea danzan edota oiuka",
     "source_take": "15oso2_take1.wav",
-    "audio_file": "stimuli/couplets/15oso2.mp3?v=12"
+    "audio_file": "stimuli/couplets/15oso2.mp3?v=19"
   },
   {
     "couplet_id": "16aho2",
@@ -1158,7 +1158,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Kafea azukrekin edo eta gabe",
     "response_asr": "Geroet hor zendira bagina bat kolpe",
     "source_take": "16aho2_take1.wav",
-    "audio_file": "stimuli/couplets/16aho2.mp3?v=12"
+    "audio_file": "stimuli/couplets/16aho2.mp3?v=19"
   },
   {
     "couplet_id": "16gab2",
@@ -1173,7 +1173,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Kafea azukrekin edo eta gabe",
     "response_asr": "Engero gelditzen gena ez hitz eta ez piz.",
     "source_take": "16gab2_take1.wav",
-    "audio_file": "stimuli/couplets/16gab2.mp3?v=12"
+    "audio_file": "stimuli/couplets/16gab2.mp3?v=19"
   },
   {
     "couplet_id": "16lek2",
@@ -1188,7 +1188,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Kafea azukrekin edo eta gabe",
     "response_asr": "Horrela zapusten da bahine bat alde",
     "source_take": "16lek2_take1.wav",
-    "audio_file": "stimuli/couplets/16lek2.mp3?v=12"
+    "audio_file": "stimuli/couplets/16lek2.mp3?v=19"
   },
   {
     "couplet_id": "16mod2",
@@ -1203,7 +1203,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Kafea azukrekin edo eta gabe",
     "response_asr": "Hortan berdin agela gizon emakume",
     "source_take": "16mod2_take1.wav",
-    "audio_file": "stimuli/couplets/16mod2.mp3?v=12"
+    "audio_file": "stimuli/couplets/16mod2.mp3?v=19"
   },
   {
     "couplet_id": "16oso2",
@@ -1218,7 +1218,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Kafea azukrekin edo eta gabe",
     "response_asr": "Sarritan hitz eginez ta pentsatu gabe",
     "source_take": "16oso2_take2.wav",
-    "audio_file": "stimuli/couplets/16oso2.mp3?v=12"
+    "audio_file": "stimuli/couplets/16oso2.mp3?v=19"
   },
   {
     "couplet_id": "17aho2",
@@ -1233,7 +1233,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Botikarik onena dugu besarkada",
     "response_asr": "Eta gorpuz aldiak aizer aldaketa",
     "source_take": "17aho2_take1.wav",
-    "audio_file": "stimuli/couplets/17aho2.mp3?v=12"
+    "audio_file": "stimuli/couplets/17aho2.mp3?v=19"
   },
   {
     "couplet_id": "17gab2",
@@ -1248,7 +1248,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Botikarik onena dugu besarkada",
     "response_asr": "Gure bero aldia badoa hiesi.",
     "source_take": "17gab2_take1.wav",
-    "audio_file": "stimuli/couplets/17gab2.mp3?v=12"
+    "audio_file": "stimuli/couplets/17gab2.mp3?v=19"
   },
   {
     "couplet_id": "17lek2",
@@ -1263,7 +1263,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Botikarik onena dugu besarkada",
     "response_asr": "Eta sendatze hori beti da eskerga.",
     "source_take": "17lek2_take1.wav",
-    "audio_file": "stimuli/couplets/17lek2.mp3?v=12"
+    "audio_file": "stimuli/couplets/17lek2.mp3?v=19"
   },
   {
     "couplet_id": "17mod2",
@@ -1278,7 +1278,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Botikarik onena dugu besarkada",
     "response_asr": "Gaitza bidaltzen bai du urruti batera",
     "source_take": "17mod2_take1.wav",
-    "audio_file": "stimuli/couplets/17mod2.mp3?v=12"
+    "audio_file": "stimuli/couplets/17mod2.mp3?v=19"
   },
   {
     "couplet_id": "17oso2",
@@ -1293,7 +1293,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Botikarik onena dugu besarkada",
     "response_asr": "Eta sendatzeari emanasegida",
     "source_take": "17oso2_take1.wav",
-    "audio_file": "stimuli/couplets/17oso2.mp3?v=12"
+    "audio_file": "stimuli/couplets/17oso2.mp3?v=19"
   },
   {
     "couplet_id": "18aho2",
@@ -1308,7 +1308,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Irabazteko baino galtzeko gehiago.",
     "response_asr": "Baina oraindirago dena egiteko.",
     "source_take": "18aho2_take1.wav",
-    "audio_file": "stimuli/couplets/18aho2.mp3?v=12"
+    "audio_file": "stimuli/couplets/18aho2.mp3?v=19"
   },
   {
     "couplet_id": "18gab2",
@@ -1323,7 +1323,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Irabazteko baino galtzeko gehiago.",
     "response_asr": "Eta irabaztera saiatu gaitezen",
     "source_take": "18gab2_take1.wav",
-    "audio_file": "stimuli/couplets/18gab2.mp3?v=12"
+    "audio_file": "stimuli/couplets/18gab2.mp3?v=19"
   },
   {
     "couplet_id": "18lek2",
@@ -1338,7 +1338,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Irabazteko baino galtzeko gehiago.",
     "response_asr": "Baina saiatzeko nik hainbeste motibo",
     "source_take": "18lek2_take1.wav",
-    "audio_file": "stimuli/couplets/18lek2.mp3?v=12"
+    "audio_file": "stimuli/couplets/18lek2.mp3?v=19"
   },
   {
     "couplet_id": "18mod2",
@@ -1353,7 +1353,7 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Irabazteko baino galtzeko gehiago.",
     "response_asr": "Baina haurtarako froga behar du lemengo",
     "source_take": "18mod2_take1.wav",
-    "audio_file": "stimuli/couplets/18mod2.mp3?v=12"
+    "audio_file": "stimuli/couplets/18mod2.mp3?v=19"
   },
   {
     "couplet_id": "18oso2",
@@ -1368,6 +1368,6 @@ window.EXPERIMENTAL_TRIALS = [
     "prompt_line": "Irabazteko baino galtzeko gehiago.",
     "response_asr": "Eta horrek sortzen du hamai kabertio",
     "source_take": "18oso2_take1.wav",
-    "audio_file": "stimuli/couplets/18oso2.mp3?v=12"
+    "audio_file": "stimuli/couplets/18oso2.mp3?v=19"
   }
 ];

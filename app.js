@@ -49,7 +49,7 @@ let participantMeta = {
   group: assignedGroup,
   age: "",
   gender: "",
-  dialect: "",
+  province: "",
   bertsolaritza_listen_1to7: "",
   bertsolaritza_perform_1to7: "",
   headphones: "",
@@ -61,7 +61,8 @@ let currentTrial = null;
 let trialStartTime = null;
 let deadlineTimeoutId = null;
 let sequenceTimerId = null;
-let phase = "idle"; // idle | fixation | playing | decision | feedback | iti
+let phase = "idle"; // idle | fixation | playing | decision | feedback | iti | paused | done
+let pauseRequested = false;
 let earlyPressCount = 0;
 let recordedData = [];
 let latestCsvString = "";
@@ -69,7 +70,7 @@ let latestCsvString = "";
 const audioCache = new Map(); // audio_file -> objectURL
 let preloadStarted = false;
 let audioPlayer = new Audio();
-const VOLUME_TEST_FILE = "stimuli/practice/bai_demo.mp3?v=12";
+const VOLUME_TEST_FILE = "stimuli/practice/bai_praktika.mp3?v=19";
 let volumeTestAudio = new Audio(VOLUME_TEST_FILE);
 let isVolumeTesting = false;
 
@@ -85,10 +86,15 @@ const screens = {
   feedback: document.getElementById("screenFeedback"),
   blankIti: document.getElementById("screenBlankIti"),
   intermission: document.getElementById("screenIntermission"),
+  paused: document.getElementById("screenPaused"),
   results: document.getElementById("screenResults"),
 };
 
 const elTopBar = document.querySelector(".top-bar");
+const elPauseBar = document.getElementById("pauseBar");
+const elBtnPauseToggle = document.getElementById("btnPauseToggle");
+const elPauseProgress = document.getElementById("pauseProgress");
+const elBtnResumeExperiment = document.getElementById("btnResumeExperiment");
 const elPreloadPill = document.getElementById("preloadPill");
 const elConsentForm = document.getElementById("consentForm");
 const elConsentError = document.getElementById("consentError");
@@ -152,6 +158,47 @@ function setScreen(name) {
   if (elTopBar) {
     elTopBar.classList.toggle("hidden", hideBar);
   }
+  updatePauseUi();
+}
+
+function updatePauseUi() {
+  const inActiveTrials = ["fixation", "playing", "decision", "feedback", "iti"].includes(phase);
+  if (elPauseBar) {
+    elPauseBar.style.visibility = inActiveTrials ? "visible" : "hidden";
+  }
+  if (elBtnPauseToggle) {
+    elBtnPauseToggle.classList.toggle("queued", pauseRequested);
+    elBtnPauseToggle.textContent = pauseRequested
+      ? "⏸ Pausa programatuta (erantzun ondoren) [P]"
+      : "⏸ Pausa [P]";
+  }
+}
+
+function togglePauseRequest() {
+  if (!["fixation", "playing", "decision", "feedback", "iti"].includes(phase)) return;
+  pauseRequested = !pauseRequested;
+  updatePauseUi();
+}
+
+function enterPauseScreen() {
+  clearTimeout(sequenceTimerId);
+  clearTimeout(deadlineTimeoutId);
+  pauseRequested = false;
+  phase = "paused";
+  setScreen("paused");
+  const doneMain = recordedData.filter((r) => !r.is_practice).length;
+  const totalMain = window.EXPERIMENTAL_TRIALS.length;
+  if (elPauseProgress) {
+    elPauseProgress.textContent = currentTrialIndex < window.PRACTICE_TRIALS.length
+      ? `Praktikan pausatuta (${doneMain} / ${totalMain} kopla eginda).`
+      : `${doneMain} / ${totalMain} kopla eginda.`;
+  }
+}
+
+function resumeFromPause() {
+  if (phase !== "paused") return;
+  pauseRequested = false;
+  runTrial(currentTrialIndex);
 }
 
 function applyKeyMappingLabels() {
@@ -427,7 +474,7 @@ function handleResponse(chosenChoice, timedOut = false) {
     group: participantMeta.group,
     age: participantMeta.age,
     gender: participantMeta.gender,
-    dialect: participantMeta.dialect,
+    province: participantMeta.province,
     bertsolaritza_listen_1to7: participantMeta.bertsolaritza_listen_1to7,
     bertsolaritza_perform_1to7: participantMeta.bertsolaritza_perform_1to7,
     headphones: participantMeta.headphones,
@@ -489,8 +536,14 @@ function runBlankIti() {
 function advanceTrial() {
   currentTrialIndex++;
   if (currentTrialIndex === window.PRACTICE_TRIALS.length) {
+    pauseRequested = false;
     phase = "intermission";
     setScreen("intermission");
+  } else if (currentTrialIndex >= allTrials.length) {
+    pauseRequested = false;
+    finishExperiment();
+  } else if (pauseRequested) {
+    enterPauseScreen();
   } else {
     runTrial(currentTrialIndex);
   }
@@ -720,7 +773,7 @@ elQuestForm.addEventListener("submit", (e) => {
     ...participantMeta,
     age: document.getElementById("inputAge").value.trim(),
     gender: document.getElementById("selectGender").value,
-    dialect: document.getElementById("selectDialect").value,
+    province: document.getElementById("selectProvince").value,
     bertsolaritza_listen_1to7: listenEl ? listenEl.value : "",
     bertsolaritza_perform_1to7: performEl ? performEl.value : "",
     headphones: document.getElementById("selectHeadphones").value,
@@ -734,6 +787,11 @@ elBtnStartPractice.addEventListener("click", () => {
 });
 
 elBtnStartExperiment.addEventListener("click", startExperiment);
+elBtnPauseToggle.addEventListener("click", () => {
+  elBtnPauseToggle.blur();
+  togglePauseRequest();
+});
+elBtnResumeExperiment.addEventListener("click", resumeFromPause);
 elBtnDownloadCsv.addEventListener("click", downloadCsv);
 elBtnRetryUpload.addEventListener("click", attemptAutoUpload);
 
@@ -746,6 +804,25 @@ elBtnRight.addEventListener("click", () => {
 });
 
 window.addEventListener("keydown", (e) => {
+  if (!e.repeat && (e.key === "p" || e.key === "P")) {
+    if (phase === "paused") {
+      e.preventDefault();
+      resumeFromPause();
+      return;
+    }
+    if (["fixation", "playing", "decision", "feedback", "iti"].includes(phase)) {
+      e.preventDefault();
+      togglePauseRequest();
+      return;
+    }
+  }
+
+  if (phase === "paused" && e.code === "Space") {
+    e.preventDefault();
+    resumeFromPause();
+    return;
+  }
+
   const isArrow = e.key === "ArrowLeft" || e.key === "ArrowRight";
 
   // During fixation or audio playback: explicitly ignore arrows (prevent scrolling & log early press)
